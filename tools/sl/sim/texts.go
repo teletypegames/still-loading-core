@@ -99,12 +99,27 @@ var ScreenTexts = []Text{
 	// the hub
 	{"txt_hot0", "poster: the next retro expo"},
 	{"txt_hot1", "calendar: next event"},
-	{"txt_hot2", "shelf & grails"},
+	{"txt_hot2", "shelf: your items, the grails"},
 	{"txt_hot3", "phone: trades"},
 	{"txt_hot4", "pc: bidbox auctions"},
 	{"txt_hot5", "workbench"},
 	{"txt_hot6", "car: flea markets"},
-	{"txt_hub_help", "joystick: move  fire: open  n: next"},
+	{"txt_hot7", "to the next event"},
+	{"txt_hub_help", "fire: open  hold: back"},
+	{"txt_next", "[next event]"},
+
+	// an item in the hand
+	{"txt_hand0", "poster: on the expo table"},
+	{"txt_hand2", "shelf: put it back"},
+	{"txt_hand3", "phone: ask who wants it"},
+	{"txt_hand4", "pc: sell it on bidbox"},
+	{"txt_hand5", "workbench: fix it"},
+	{"txt_hand6", "car: on the market stand"},
+	{"txt_hand", "in hand: "},
+	{"txt_worth", "  worth "},
+	{"txt_hand_help", "take it to a spot. hold: put it back"},
+	{"txt_stand_full", "four items are on the stand already."},
+	{"txt_table_full", "the table is full: six items."},
 
 	// the month's end
 	{"txt_m_allow", "household leftover"},
@@ -165,6 +180,8 @@ var ScreenTexts = []Text{
 	{"txt_hg_cant", "no: cash, room, or alex says no."},
 	{"txt_hg_offer", "offer "},
 	{"txt_hg_pay", "pay what he asks"},
+	{"txt_hg_full", "his price"},
+	{"txt_hg_less", "of it    "},
 	{"txt_hg_walk", "walk away"},
 
 	// the expo's day
@@ -238,12 +255,9 @@ var ScreenTexts = []Text{
 
 	// the shelf
 	{"txt_sh_grails", "the grails of 2027"},
-	{"txt_sh_browse", "browse the collection"},
+	{"txt_sh_more", "the grails and the garage"},
 	{"txt_sh_extend", "extend the garage: $250, +8 space"},
 	{"txt_shelf_head", "  item              cond  where  est."},
-	{"txt_sh_sell", "sell it on bidbox"},
-	{"txt_sh_bench", "put it on the bench"},
-	{"txt_sh_call", "ask around who wants it"},
 
 	// the phone
 	{"txt_ph_contacts", "contacts       wants          rep"},
@@ -350,10 +364,10 @@ var ScreenTexts = []Text{
 	{"txt_tip4", "a good machine: sell it (pc)"},
 	{"txt_tip5", "little to sell: bid on bidbox (pc)"},
 	{"txt_tip_goal", "goal: "},
-	{"txt_tip_next", "n jumps to the next event"},
+	{"txt_tip_next", "on to the next event"},
 	{"txt_t_karl", "phone"},
 	{"txt_karl_calls", "grandpa karl calls:"},
-	{"txt_karl0", "\"kid! welcome to the hobby.\nthe joystick walks the garage, fire\nopens a spot, n skips to the next\nevent. buy low, fix it, sell dear.\nand the tip at the bottom helps.\""},
+	{"txt_karl0", "\"kid! welcome to the hobby.\nthe joystick walks the garage, fire\nopens a spot, hold it to go back.\ntake a machine off the shelf and\ncarry it to the bench or the pc.\nbuy low, fix it, sell dear.\""},
 	{"txt_karl1", "\"that one on your shelf needs work.\ntake it to the bench: a clean tests\nit, a recap lifts the condition.\na fixed machine sells for more.\""},
 	{"txt_karl2", "\"now that's a nice machine! list it\non bidbox with a reserve, or book a\nstand at the next flea market. the\nhot category pays the most.\""},
 	{"txt_karl3", "\"alex and lili have plans this week.\nthe machines will wait, the kids\nwon't. miss too much, and alex says\nno to the big buys.\""},

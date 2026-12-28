@@ -50,23 +50,27 @@ iob_item:
 
 ; ---- the common list setup: rows, line and pick handlers, back ----
 !macro list .row0, .rows, .line, .pick, .back {
-    lda #.row0
-    sta list_row0
-    lda #.rows
-    sta list_rows
-    lda #<.line
-    sta listvec
-    lda #>.line
-    sta listvec+1
-    lda #<.pick
-    sta pickvec
-    lda #>.pick
-    sta pickvec+1
-    lda #<.back
-    sta backvec
-    lda #>.back
-    sta backvec+1
+    jsr list_set
+    !word .line, .pick
+    !byte .row0, .rows
+    !word .back
 }
+list_set:
+    jsr inline_args
+    ldy #6
+ls_arg:
+    lda (inlptr),y       ; listvec, pickvec, list_row0, list_rows lie in this order
+    sta listvec-1,y
+    dey
+    bne ls_arg
+    ldy #7
+    lda (inlptr),y
+    sta backvec
+    iny
+    lda (inlptr),y
+    sta backvec+1
+    jsr inline_skip
+    rts
 
 ; ---- a message on row 22 (A lo, X hi) in light red, with the bad sound ----
 say_no:
@@ -83,6 +87,25 @@ say_no:
     tax
     pla
     jmp print_z
+
+; ---- the condition of ui_item ----
+print_item_cond:
+    ldx ui_item
+    ldy it_flags,x
+    lda it_cond,x
+    tax
+    tya
+    jmp print_cond
+
+; ---- what ui_item cost ----
+print_paid:
+    +ink WHITE
+    ldx ui_item
+    lda it_paid_lo,x
+    sta v_lo
+    lda it_paid_hi,x
+    sta v_hi
+    jmp print_vmoney
 
 ; ============================================================
 ; BidBox
@@ -350,7 +373,7 @@ bp_field:
     sta amt_min
     +ink LGREY
     +opt 12, 3, bid_place, txt_bb_place
-    +optback 13, 3, bid_open, txt_back
+    +optback 13, 3, bid_return, txt_back
     lda #10
     ldx #17
     jsr amount_open
@@ -358,6 +381,16 @@ bp_field:
     +at 16, 3
     +prc txt_bb_note2
     jmp menu_start
+
+; ---- back to the auctions, on the one looked at ----
+bid_return:
+    lda ui_slot
+    pha
+    jsr bid_open
+    pla
+    sta menu_sel
+    jsr menu_draw
+    jmp mu_callsel
 
 bid_place:
     lda ui_amount
@@ -368,7 +401,7 @@ bid_place:
     jsr bid
     bcc bpl_no
     +sfx SFX_OK
-    jmp bid_open
+    jmp bid_return
 bpl_no:
     lda #<txt_cant_bid
     ldx #>txt_cant_bid
@@ -408,6 +441,7 @@ sell_pick:
     jmp bid_open
 sp2_go:
     stx ui_item
+sell_item:
     lda #<txt_t_sell
     ldx #>txt_t_sell
     jsr scr_begin
@@ -418,23 +452,9 @@ sp2_go:
     jsr print_item
     +at 4, 3
     +ink LGREY
-    ldx ui_item
-    lda it_cond,x
-    pha
-    lda it_flags,x
-    tay
-    pla
-    tax
-    tya
-    jsr print_cond
+    jsr print_item_cond
     +say 5, 3, LGREY, txt_paid
-    +ink WHITE
-    ldx ui_item
-    lda it_paid_lo,x
-    sta v_lo
-    lda it_paid_hi,x
-    sta v_hi
-    jsr print_vmoney
+    jsr print_paid
     +say 6, 3, LGREY, txt_hg_est
     +ink WHITE
     ldx ui_item
@@ -446,7 +466,7 @@ sp2_go:
     sta amt_min
     +ink LGREY
     +opt 11, 3, sell_list, txt_sl_list
-    +optback 12, 3, sell_open, txt_back
+    +optback 12, 3, sell_back, txt_back
     ldx ui_item
     jsr estimate_item
     lda #9
@@ -465,7 +485,7 @@ sell_list:
     jsr sell
     bcc sll_no
     +sfx SFX_OK
-    jmp sell_open
+    jmp sell_back        ; with an item in the hand the garage notices that it is gone
 sll_no:
     lda #<txt_cant
     ldx #>txt_cant
@@ -511,7 +531,7 @@ bn_day:
 bn_menu:
     jsr menu_reset
     +ink LGREY
-    +opt 8, 3, hub_init, txt_back
+    +optback 8, 3, hub_init, txt_back
     jmp menu_start
 bn_free:
     +say 2, 1, DIM, txt_bn_pick
@@ -539,15 +559,7 @@ job_screen:
     +ink LGREY
     lda #$20
     jsr print_ch
-    ldx ui_item
-    lda it_cond,x
-    pha
-    lda it_flags,x
-    tay
-    pla
-    tax
-    tya
-    jsr print_cond
+    jsr print_item_cond
     +say 4, 3, DIM, txt_job_head
     lda #0
     sta ui_j
@@ -605,7 +617,7 @@ js_ink:
 lbr1_shop:
     +ink LGREY
     +opt 10, 3, solder_start, txt_bn_solder
-    +optback 11, 3, bench_open, txt_back
+    +optback 11, 3, bench_back, txt_back
     +say 13, 3, DIM, txt_bn_note1
     +at 14, 3
     +prc txt_bn_note2
@@ -657,6 +669,8 @@ ss2_go:
     sta ui_mg+2          ; direction
     lda #0
     sta ui_mg+3          ; frame divider
+    lda #1
+    sta fire_now
     jsr solder_draw
     +setupd solder_update
     rts
@@ -776,13 +790,32 @@ su2_ok:
     +prtab tx_solder_lo, tx_solder_hi
     jsr menu_reset
     +ink LGREY
-    +opt 10, 3, hub_init, txt_continue
+    +optback 10, 3, hub_init, txt_continue
     jmp menu_start
 
 ; ============================================================
 ; the shelf
 ; ============================================================
+GRAILS_ENTRY = $fe       ; the shelf list's entry to the grails' screen
 shelf_open:
+    lda #<txt_t_shelf
+    ldx #>txt_t_shelf
+    jsr scr_begin
+    +say 0, 28, LGREY, txt_space
+    +ink WHITE
+    jsr print_space
+    +say 2, 1, DIM, txt_shelf_head
+    lda #$ff
+    jsr collect_items
+    lda #GRAILS_ENTRY
+    sta ui_list,y        ; Y = ui_count
+    inc ui_count
+    jsr list_add_back
+    +list 3, 19, shelf_line, shelf_pick, hub_init
+    jmp list_start
+
+; ---- the grails, the collection, the garage's size ----
+grails_open:
     lda #<txt_t_shelf
     ldx #>txt_t_shelf
     jsr scr_begin
@@ -825,36 +858,33 @@ sh_menu:
     jsr print_vmoney
     jsr menu_reset
     +ink LGREY
-    +opt 13, 3, shelf_list, txt_sh_browse
     lda g_cap
     cmp #SPACE_START
     bne sh_noext
-    +opt 14, 3, shelf_extend, txt_sh_extend
+    +opt 13, 3, shelf_extend, txt_sh_extend
 sh_noext:
-    +optback 15, 3, hub_init, txt_back
+    +optback 15, 3, shelf_open, txt_back
     jmp menu_start
 
 shelf_extend:
     jsr extend_garage
     bcc she_no
     +sfx SFX_CASH
-    jmp shelf_open
+    jmp grails_open
 she_no:
     lda #<txt_cant_ext
     ldx #>txt_cant_ext
     jmp say_no
 
-shelf_list:
-    lda #<txt_t_shelf
-    ldx #>txt_t_shelf
-    jsr scr_begin
-    +say 2, 1, DIM, txt_shelf_head
-    lda #$ff
-    jsr collect_items
-    jsr list_add_back
-    +list 3, 19, shelf_line, shelf_pick, shelf_open
-    jmp list_start
 shelf_line:
+    tax
+    lda ui_list,x
+    cmp #GRAILS_ENTRY
+    bne shl_item
+    +sayc CYAN, txt_sh_more
+    rts
+shl_item:
+    txa
     pha
     jsr item_or_back
     pla
@@ -891,54 +921,35 @@ loc_hi: !byte >txt_back, >txt_back, >txt_loc_bench, >txt_loc_listed, >txt_loc_ex
 shelf_pick:
     jsr list_item
     bne shp_go
-    jmp shelf_open
+    jmp hub_init
 shp_go:
-    stx ui_item
+    cmp #GRAILS_ENTRY
+    bne shp_item
+    jmp grails_open
+shp_item:
     lda it_loc,x
     cmp #LOC_SHELF
-    beq shp_menu
+    beq shp_take
     +sfx SFX_BAD
     rts
-shp_menu:
-    lda #<txt_t_shelf
-    ldx #>txt_t_shelf
-    jsr scr_begin
-    +at 3, 3
-    +ink WHITE
-    ldx ui_item
-    lda it_type,x
-    jsr print_item
-    +at 4, 3
-    +ink LGREY
-    ldx ui_item
-    lda it_cond,x
-    pha
+shp_take:                ; into the hand, and to the point it most likely goes to
+    ldy #HOT_BENCH
+    lda g_benchbusy
+    bne shp_pc
     lda it_flags,x
-    tay
-    pla
-    tax
-    tya
-    jsr print_cond
-    +say 5, 3, LGREY, txt_paid
-    +ink WHITE
-    ldx ui_item
-    lda it_paid_lo,x
-    sta v_lo
-    lda it_paid_hi,x
-    sta v_hi
-    jsr print_vmoney
-    +say 6, 3, LGREY, txt_hg_est
-    +ink WHITE
-    ldx ui_item
-    jsr estimate_item
-    jsr print_band
-    jsr menu_reset
-    +ink LGREY
-    +opt 9, 3, sp2_go, txt_sh_sell
-    +opt 10, 3, job_screen, txt_sh_bench
-    +opt 11, 3, call_item, txt_sh_call
-    +optback 12, 3, shelf_list, txt_back
-    jmp menu_start
+    and #F_UNKNOWN
+    bne shp_hot
+    lda it_cond,x
+    cmp #3
+    bcc shp_hot
+shp_pc:
+    ldy #HOT_PC
+shp_hot:
+    sty ui_hot
+    inx
+    stx ui_hand
+    +sfx SFX_OK
+    jmp hub_init
 
 ; ============================================================
 ; the phone
@@ -1038,7 +1049,7 @@ call_item:
     +sfx SFX_OK
     jsr menu_reset
     +ink LGREY
-    +opt 8, 3, hub_init, txt_continue
+    +optback 8, 3, hub_init, txt_continue
     jmp menu_start
 ci2_nobody:
     lda #<txt_ph_nobody
@@ -1048,7 +1059,32 @@ ci2_nobody:
 ; ============================================================
 ; the expo: book a booth, choose up to six items
 ; ============================================================
+; ---- drop the picked items that have left the shelf ----
+expo_prune:
+    ldx #0
+    ldy #0
+epr_loop:
+    cpx ui_npick
+    beq epr_done
+    stx tmp4
+    lda ui_pick,x
+    tax
+    lda it_loc,x
+    cmp #LOC_SHELF
+    bne epr_next
+    txa
+    sta ui_pick,y
+    iny
+epr_next:
+    ldx tmp4
+    inx
+    bne epr_loop
+epr_done:
+    sty ui_npick
+    rts
+
 expo_open:
+    jsr expo_prune
     lda #<txt_t_expo
     ldx #>txt_t_expo
     jsr scr_begin
@@ -1058,7 +1094,7 @@ expo_open:
     bne eo_go
     +say 4, 3, LGREY, txt_eo_none
     jsr menu_reset
-    +opt 8, 3, hub_init, txt_back
+    +optback 8, 3, hub_init, txt_back
     jmp menu_start
 eo_go:
     +at 3, 3
@@ -1109,7 +1145,7 @@ eo_show:
 eo_bmenu:
     jsr menu_reset
     +ink LGREY
-    +opt 18, 3, hub_init, txt_back
+    +optback 18, 3, hub_init, txt_back
     jmp menu_start
 eo_free:
     +say 8, 3, LGREY, txt_eo_table
@@ -1157,8 +1193,6 @@ eb_no:
 
 ; ---- toggle shelf items in and out of ui_pick ----
 expo_choose:
-    lda #0
-    sta ui_npick
     lda #<txt_t_expo
     ldx #>txt_t_expo
     jsr scr_begin

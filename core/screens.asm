@@ -25,7 +25,7 @@ print_workline:
 ; ---- "press fire" at row 22 and back to the hub on fire ----
 ok_menu:
     +ink LGREY
-    +opt 22, 3, answer_done, txt_continue
+    +optback 22, 3, answer_done, txt_continue
     jmp menu_start
 
 ; ============================================================
@@ -206,7 +206,7 @@ news_screen:
     ldx pe_a
     +prtab tx_newstag_lo, tx_newstag_hi
     +ink LGREY
-    +opt 22, 3, answer_done, txt_continue
+    +optback 22, 3, answer_done, txt_continue
     jmp menu_start
 
 ; ---- a line of '=' on row X ----
@@ -416,10 +416,10 @@ mk_lili:
     +ink LBLUE
     ldx g_lili
     +prtab tx_lilimkt_lo, tx_lilimkt_hi
+    +at 15, 1
     lda p_boxresult
     cmp #$fe
     beq mk_menu
-    +at 15, 1
     cmp #$ff
     bne mk_find
     +sayc DIM, txt_box_junk
@@ -550,7 +550,7 @@ ss_add:
     jmp ss_item
 ss_done:
     +ink LGREY
-    +opt 9, 3, market_screen, txt_back
+    +optback 9, 3, market_screen, txt_back
     +say 10, 3, DIM, txt_ask_legend
     +say 12, 1, LGREY, txt_cash_space
     +ink WHITE
@@ -567,16 +567,33 @@ haggle_pick:
     sta ui_item
     lda #0
     sta ui_msg
-    ; fall through
-haggle_screen:
+    lda #1
+    sta ui_offer
     lda #<txt_t_haggle
     ldx #>txt_t_haggle
     jsr scr_begin
+    +setpic PIC_MARKET, 14
     +at 0, 17
     +ink WHITE
     ldx ui_slot
     +prtab tx_stall_lo, tx_stall_hi
-    ldx ui_item
+    jsr haggle_body
+    jmp menu_start
+
+; ---- the seller's answer, on the same screen ----
+haggle_again:
+    jsr haggle_body
+    jmp menu_draw
+
+HG_ROW   = 10            ; the slider's row
+HG_STEPS = 5             ; its steps: the four offers and the ask
+
+; ---- rows 3-12: the item, what the seller says, the slider ----
+haggle_body:
+    ldx #3
+    ldy #13
+    jsr clear_rows
+    jsr menu_reset
     +say 3, 3, LGREY, txt_hg_item
     +ink WHITE
     ldx ui_item
@@ -584,11 +601,8 @@ haggle_screen:
     jsr print_item
     +say 4, 3, LGREY, txt_hg_cond
     ldx ui_item
+    ldy st_flags,x
     lda st_cond,x
-    pha
-    lda st_flags,x
-    tay
-    pla
     tax
     tya
     jsr print_cond
@@ -600,11 +614,7 @@ haggle_screen:
 hs_asks:
     +say 5, 3, LGREY, txt_hg_asks
     +ink LGREEN
-    ldx ui_item
-    lda st_ask_lo,x
-    sta v_lo
-    lda st_ask_hi,x
-    sta v_hi
+    jsr haggle_ask
     jsr print_vmoney
     ldx ui_item
     jsr stall_verdict
@@ -626,122 +636,217 @@ hs_asks:
 hs_round:
     jsr print_a
     +prc txt_of3
+    +say 12, 1, LGREY, txt_cash_space
+    +ink WHITE
+    jsr print_space
+    +at 8, 3
     ldx ui_item
     lda st_state,x
-    beq hs_open
-    +at 10, 3
     cmp #1
-    bne hs_nf
+    bne hs_nodeal
     +sayc LGREEN, txt_hg_deal
     jmp hs_back
-hs_nf:
-    cmp #2
-    bne hs_ni
-    +sayc YELLOW, txt_hg_final
-    jmp hs_payonly
-hs_ni:
+hs_nodeal:
+    cmp #3
+    bne hs_canbuy
     +sayc LRED, txt_hg_insult
     jmp hs_back
-hs_open:
-    lda ui_msg
-    beq hs_offers
-    +at 10, 3
-    cmp #2
-    beq hs_cant
-    +sayc YELLOW, txt_hg_down
-    jmp hs_offers
-hs_cant:
+hs_canbuy:
+    pha                  ; the state: 0 open, 2 the final price
+    ldx ui_msg
+    beq hs_nomsg
+    dex
+    beq hs_down
     +sayc LRED, txt_hg_cant
-hs_offers:
-    lda #0
-    sta ui_j
-hs_off:
-    ldx ui_j
-    lda offer_pct,x
-    sta tmp5
+    jmp hs_buy
+hs_nomsg:
+    cmp #2
+    bne hs_buy
+hs_final:
+    +sayc YELLOW, txt_hg_final
+    jmp hs_buy
+hs_down:
+    cmp #2
+    beq hs_final
+    +sayc YELLOW, txt_hg_down
+hs_buy:
+    +ink LGREY
+    pla
+    beq hs_slider
+    +opt HG_ROW, 3, haggle_pay, txt_hg_pay
+    jmp hs_back
+hs_slider:
+    +opt HG_ROW, 3, haggle_say, txt_hg_offer
+    lda #<haggle_adjust
+    sta adjvec
+    lda #>haggle_adjust
+    sta adjvec+1
+    jsr offer_draw
+hs_back:
+    +ink LGREY
+    +optback HG_ROW + 1, 3, haggle_leave, txt_hg_walk
+    rts
+offer_pct:
+    !byte 60, 70, 80, 90, 100
+
+; ---- v = the ask ----
+haggle_ask:
     ldx ui_item
     lda st_ask_lo,x
     sta v_lo
     lda st_ask_hi,x
     sta v_hi
-    lda tmp5
-    jsr pct
-    lda ui_j
-    clc
-    adc #12
-    sta prow
-    lda #3
-    sta pcol
-    +sayc LGREY, txt_hg_offer
-    +ink LGREEN
-    jsr print_vmoney
-    lda #<haggle_offer
-    sta tmp6
-    lda ui_j
-    clc
-    adc #12
-    ldx #3
-    ldy #>haggle_offer
-    jsr menu_add
-    inc ui_j
-    lda ui_j
-    cmp #4
-    bne hs_off
-hs_payonly:
-    ldx ui_item
-    lda st_state,x
-    cmp #3
-    beq hs_back
-    +ink LGREY
-    +opt 16, 3, haggle_pay, txt_hg_pay
-hs_back:
-    +ink LGREY
-    +opt 18, 3, stall_screen, txt_hg_walk
-    +say 21, 1, LGREY, txt_cash_space
-    +ink WHITE
-    jsr print_space
-    jmp menu_start
-offer_pct:
-    !byte 60, 70, 80, 90
+    rts
 
-haggle_offer:
-    ldx menu_sel
+; ---- back to the stall, on the item looked at ----
+haggle_leave:
+    lda ui_slot
+    asl
+    adc ui_slot
+    sta tmp1
+    lda ui_item
+    sec
+    sbc tmp1
+    pha
+    jsr stall_screen
+    pla
+    sta menu_sel
+    jmp menu_draw
+
+; ---- left / right: the next step of the slider ----
+haggle_adjust:
+    clc
+    adc ui_offer
+    cmp #HG_STEPS
+    bcs ha2_done         ; at its end ($ff below 0)
+    sta ui_offer
+    +sfx SFX_MOVE
+    jmp offer_draw
+ha2_done:
+    rts
+
+; ---- "< $45    ..o.. 80% of it", the amount in its colour against the estimate ----
+offer_draw:
+    ldx ui_item
+    lda st_type,x
+    sta q_t
+    lda st_cond,x
+    sta q_c
+    lda st_flags,x
+    sta q_f
+    jsr haggle_ask
+    ldx ui_offer
+    lda offer_pct,x
+    jsr pct
+    lda v_lo
+    pha
+    lda v_hi
+    pha
+    jsr estimate
+    pla
+    sta w_hi
+    pla
+    sta w_lo
+    jsr verdict
+    tay
+    lda verdict_ink,y
+    pha
+    +at HG_ROW, 9
+    +ink WHITE
+    lda #$3c             ; '<'
+    jsr print_ch
+    lda #$20
+    jsr print_ch
+    pla
+    sta pcolor
+    lda w_lo
+    sta v_lo
+    lda w_hi
+    sta v_hi
+    jsr print_vmoney
+od_pad:
+    lda #$20
+    jsr print_ch
+    lda pcol
+    cmp #17
+    bcc od_pad
+    lda #0
+    sta ui_i
+od_step:
+    +ink DIM
+    lda #$2e             ; '.'
+    ldx ui_i
+    cpx ui_offer
+    bne od_put
+    +ink YELLOW
+    lda #$51             ; a ball
+od_put:
+    jsr print_ch
+    inc ui_i
+    lda ui_i
+    cmp #HG_STEPS
+    bne od_step
+    +ink WHITE
+    lda #$20
+    jsr print_ch
+    lda #$3e             ; '>'
+    jsr print_ch
+    lda #$20
+    jsr print_ch
+    +ink LGREY
+    ldx ui_offer
+    cpx #HG_STEPS - 1
+    beq od_full
+    lda offer_pct,x
+    jsr print_a
+    lda #$25             ; '%'
+    jsr print_ch
+    lda #$20
+    jsr print_ch
+    +prc txt_hg_less
+    rts
+od_full:
+    +prc txt_hg_full
+    rts
+
+haggle_say:
+    ldx ui_offer
+    cpx #HG_STEPS - 1
+    beq haggle_pay
     lda offer_pct,x
     ldx ui_item
     jsr haggle
+    ldy #0
     lda ret
     bmi ho_end
     beq ho_down
+ho_bought:
+    lda #0
+    sta ui_msg
     +sfx SFX_CASH
-    jmp haggle_screen
+    jmp haggle_again
 ho_down:
     lda #1
     sta ui_msg
     +sfx SFX_MOVE
-    jmp haggle_screen
-ho_end:
+    jmp haggle_again
+ho_end:                  ; insulted, the final price - or no money, room or consent
     ldx ui_item
     lda st_state,x
-    bne ho_shown
-    +sfx SFX_BAD         ; no money, no room or no consent
-    lda #2
-    sta ui_msg
-    jmp haggle_screen
-ho_shown:
+    bne ho_msg
+ho_cant:
+    ldy #2
+ho_msg:
+    sty ui_msg
     +sfx SFX_BAD
-    lda #0
-    sta ui_msg
-    jmp haggle_screen
+    jmp haggle_again
 
 haggle_pay:
     ldx ui_item
     jsr buy_ask
-    bcc hp_no
-    +sfx SFX_CASH
-    jmp haggle_screen
-hp_no:
-    +sfx SFX_BAD
-    jmp haggle_screen
+    bcs ho_bought
+    ldy #2
+    bne ho_msg
 
 ; ---- the estimate band of stall item X: "40-60" ----
 stall_band:
@@ -789,7 +894,7 @@ box_screen:
     +say 6, 3, LGREEN, txt_box3
     +ink LGREY
     +opt 9, 3, box_buy, txt_box_buy
-    +opt 10, 3, market_screen, txt_back
+    +optback 10, 3, market_screen, txt_back
     jmp menu_start
 box_buy:
     jsr box

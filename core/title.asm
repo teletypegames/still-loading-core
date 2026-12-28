@@ -170,6 +170,7 @@ title_new:
     lda #0
     sta ui_npick
     sta ui_msg
+    sta ui_hand
     +sfx SFX_OK
     ; fall through
 year_card:
@@ -290,7 +291,7 @@ es_total:
 es_norec:
     jsr menu_reset
     +ink LGREY
-    +opt 22, 3, title_init, txt_continue
+    +optback 22, 3, title_init, txt_continue
     jmp menu_start
 
 ; ---- the collection's value at the year's end (the true value, fakes too) ----
