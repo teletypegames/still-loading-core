@@ -185,6 +185,8 @@ title_length:
 ; the open year: back to it, on the disk, from the disk
 ; ============================================================
 title_continue:
+    lda g_edition        ; the year's words may not be the ones in memory
+    jsr edition_need
     lda g_len            ; the menu may have changed the length for the next year
     sta ui_len
     jsr cash_seen
@@ -282,10 +284,10 @@ sure_go: !word 0
 
 ; ---- a new year: the seed from a timer, the frame and the raster ----
 title_new:
-    lda #<title_new_go
-    ldx #>title_new_go
+    lda #<edition_open
+    ldx #>edition_open
     jmp title_sure
-title_new_go:
+year_start:
     lda SEED_TIMER
     eor frame
     sta seed
@@ -618,6 +620,8 @@ ri_shift:
     sta rec_score_hi,x
     lda rec_grails-1,x
     sta rec_grails,x
+    lda rec_edition-1,x
+    sta rec_edition,x
     stx tmp5
     jsr ri_name3
     ldx tmp5
@@ -633,6 +637,8 @@ ri_put:
     jsr grails_owned
     ldx tmp4
     sta rec_grails,x
+    lda g_edition
+    sta rec_edition,x
     txa
     sta tmp5
     asl
@@ -659,6 +665,9 @@ ri_name3:
     sta rec_name+2,y
     rts
 
+RO_YEAR_COL = 35
+ro_year_lo: !byte <txt_yr_2027, <txt_yr_1987, <txt_yr_1994, <txt_yr_2038
+ro_year_hi: !byte >txt_yr_2027, >txt_yr_1987, >txt_yr_1994, >txt_yr_2038
 records_open:
     +screen PLACE_GARAGE, txt_t_records
     lda ui_len
@@ -743,6 +752,15 @@ ro_entry:
     lda rec_grails,x
     jsr print_a
     +sayc LGREY, txt_ro_grails
+    lda #RO_YEAR_COL
+    sta pcol
+    ldx rec_x
+    ldy rec_edition,x
+    lda ro_year_lo,y
+    sta txtlo
+    lda ro_year_hi,y
+    sta txthi
+    jsr print_place
 ro_next:
     inc ui_i
     inc ui_j
