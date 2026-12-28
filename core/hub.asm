@@ -496,7 +496,7 @@ pk_screens:
     !word hub_init, month_screen, month_screen, news_screen, rumour_screen, clash_screen
     !word market_screen, expo_screen, aucwon_screen, auclast_screen, auclost_screen
     !word sale_screen, benchres_screen, trade_screen, family_screen, famreq_screen
-    !word overtime_screen, deadline_screen, end_screen
+    !word overtime_screen, deadline_screen, album_open
 
 ; ---- an answer is done: back to the hub ----
 answer_done:

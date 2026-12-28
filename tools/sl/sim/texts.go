@@ -346,6 +346,10 @@ var ScreenTexts = []Text{
 	{"txt_yc7", "don't miss what matters."},
 	{"txt_yc_go", "into the garage"},
 
+	// the album of the year
+	{"txt_t_album", "the family album"},
+	{"txt_al_find", "the find of the year: "},
+
 	// the year's end
 	{"txt_es_over", "the year is over. still loading..."},
 	{"txt_es_broke", "the money ran out. the year is over."},
@@ -354,7 +358,6 @@ var ScreenTexts = []Text{
 	{"txt_es_all", "all of them: +$1000"},
 	{"txt_es_score", "score"},
 	{"txt_es_record", "record "},
-	{"txt_es_home", "...and at home"},
 	{"txt_es_new", "a new record! your name:"},
 	{"txt_ro_empty", "-"},
 	{"txt_ro_grails", " grails"},
@@ -388,12 +391,9 @@ var ScreenTables = []TextTable{
 	{"tx_lenhint", []string{"about 60 decisions, 10 min ", "about 80 decisions, 20 min ", "about 100 decisions, 30 min"}},
 	{"tx_jobnote", []string{"safe", "risk", "sun", "+2"}},
 	{"tx_solder", []string{"smoke. it will come back worse.", "it holds. no better, no worse.", "clean joints. a step better.", "perfect. like from the factory."}},
-	{"tx_epil", []string{"lili still asks about the old", "lili helped at your stand. she", "lili runs the stand better than", "lili spent the year with friends."}},
-	{"tx_epil2", []string{"machines. maybe next year.", "wants her own c64 for her birthday.", "you. she calls it: still loading.", "the garage was always closed to her."}},
+	{"tx_album", []string{"lili still asks about the old\nmachines. maybe next year.", "lili helped at your stand. she\nwants her own c64 for her birthday.", "lili runs the stand better than\nyou. she calls it: still loading.", "lili spent the year with friends.\nthe garage was always closed to her.", "alex says the garage is too small.\nbut says it smiling.", "alex has stopped asking when\nyou'll be home. that is the worst."}},
 	{"tx_yearline", []string{"the golden age. the c64 is new, the\nold ones are of the seventies.", "everybody buys a pc. your childhood\nstands beside the bin.", "the old machines are worth more\nthan ever.", "over fifty years old, and still\nloading."}},
 	{"tx_grail", column(GrailList, func(grail Grail) string { return grail.Name })},
-	{"tx_epia", []string{"alex says the garage is too small.", "alex has stopped asking when"}},
-	{"tx_epia2", []string{"but says it smiling.", "you'll be home. that is the worst."}},
 }
 
 // StoryLines is the title's story, a row each.

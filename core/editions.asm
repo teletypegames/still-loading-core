@@ -9,6 +9,7 @@ YR_ROW    = 3            ; a year takes YR_ROWS rows: its number, two lines abou
 YR_ROWS   = 4
 
 ed_wanted: !byte 0       ; the edition the next language file is for (0: 2027)
+ed_before: !byte 0       ; the one in memory until then
 
 ; ---- the years in the order of the screen: their editions, and back ----
 yr_edition: !byte 1, 2, 0, 3
@@ -52,11 +53,13 @@ edition_pick:
     jmp year_start
 
 ; ---- the words and the numbers of edition A into memory. When its file cannot be read there are no
-; words: on to the choice of the language, not back ----
+; words: on to the choice of the language, and not back to the caller ----
 edition_need:
     cmp year_edition
     beq edn_there
     sta ed_wanted
+    lda year_edition
+    sta ed_before
     +ink LGREY
     ldx #TI_WORD_ROW
     ldy #TI_WORD_ROW + 1
@@ -71,4 +74,6 @@ edn_there:
 edn_failed:
     pla
     pla
+    lda ed_before        ; the choice of the language brings that one back
+    sta ed_wanted
     jmp language_failed

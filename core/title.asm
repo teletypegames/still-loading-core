@@ -347,6 +347,7 @@ yc_more:
 ; ============================================================
 ; the year's end
 ; ============================================================
+ES_NAME_ROW = 13
 end_screen:
     lda #1
     jsr music_play       ; new year's eve
@@ -394,26 +395,11 @@ es_total:
     jsr rec_best
     +ink LGREY
     jsr print_money
-    ; the epilogue
-    +say 12, 2, LGREY, txt_es_home
-    +at 14, 2
-    +ink LBLUE
-    ldx g_lili
-    +prtab tx_epil_lo, tx_epil_hi
-    +at 15, 2
-    ldx g_lili
-    +prtab tx_epil2_lo, tx_epil2_hi
-    +at 17, 2
-    ldx g_alex
-    +prtab tx_epia_lo, tx_epia_hi
-    +at 18, 2
-    ldx g_alex
-    +prtab tx_epia2_lo, tx_epia2_hi
     jsr rec_place
     sta ui_slot
     cmp #5
     bcs es_norec
-    +say 20, 2, YELLOW, txt_es_new
+    +say ES_NAME_ROW, 2, YELLOW, txt_es_new
     lda #$01             ; "aaa"
     sta ui_name
     sta ui_name+1
@@ -460,7 +446,7 @@ esc_next:
 
 ; ---- the name: three letters, up/down change, left/right move, fire done ----
 name_draw:
-    +at 20, 30
+    +at ES_NAME_ROW, 30
     lda #0
     sta ui_i
 nd_loop:

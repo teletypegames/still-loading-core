@@ -1,6 +1,6 @@
 ; -----------------------------------------------------------
 ; disk.asm - the files on the drive the game came from: the
-; languages, the pictures of the grails, the records and the
+; languages, the pictures, the records and the
 ; showcase (SL.REC), the saved year (SL.SAV).
 ; The machine gives +disk_in and +disk_out around the KERNAL's
 ; calls, and +disk_peek: A = the RAM's byte at (ptr1),y
@@ -12,15 +12,17 @@ FILE_SAV      = 1
 FILE_ENGLISH  = 2
 FILE_HUNGARIAN = 3
 FILE_GRAIL    = 4        ; name_grail ends in the grail's number
+FILE_PHOTO    = 5        ; name_photo in the photo's
 
-file_name_lo: !byte <name_rec, <name_sav, <name_english, <name_hungarian, <name_grail
-file_name_hi: !byte >name_rec, >name_sav, >name_english, >name_hungarian, >name_grail
-file_name_len: !byte name_sav - name_rec, name_english - name_sav, name_hungarian - name_english, name_grail - name_hungarian, names_end - name_grail
+file_name_lo: !byte <name_rec, <name_sav, <name_english, <name_hungarian, <name_grail, <name_photo
+file_name_hi: !byte >name_rec, >name_sav, >name_english, >name_hungarian, >name_grail, >name_photo
+file_name_len: !byte name_sav - name_rec, name_english - name_sav, name_hungarian - name_english, name_grail - name_hungarian, name_photo - name_grail, names_end - name_photo
 name_rec:       !text "SL.REC"
 name_sav:       !text "SL.SAV"
 name_english:   !text "ENGLISH", "00" ; the edition's digits; 2027's name has none
 name_hungarian: !text "MAGYAR", "00"
 name_grail:     !text "GRAIL01"
+name_photo:     !text "PHOTO1"
 names_end:
 
 ; ---- the commands of a saved file, by its number: scratch the old one, the new one takes its name ----
@@ -271,6 +273,15 @@ rec_save:
 ; a picture
 ; ============================================================
 
+; ---- photo X of the album (0 the first) to LOADBUF: carry set when it is not there ----
+photo_load:
+    txa
+    clc
+    adc #$31             ; "1"
+    sta name_photo + 5
+    ldx #FILE_PHOTO
+    bne pcl_load
+
 ; ---- the picture and the story of grail X (0 the first) to LOADBUF: carry set when they are not there ----
 picture_load:
     inx
@@ -284,11 +295,12 @@ pcl_digits:
     sty name_grail + 5
     ora #$30
     sta name_grail + 6
+    ldx #FILE_GRAIL
+pcl_load:
     lda #<LOADBUF
     sta w_lo
     lda #>LOADBUF
     sta w_hi
-    ldx #FILE_GRAIL
     jmp disk_load
 
 ; ============================================================

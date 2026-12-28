@@ -426,6 +426,10 @@ var hungarian = map[string][]string{
 	"txt_yc7":   {"ne maradj le arról, ami számít."},
 	"txt_yc_go": {"irány a garázs"},
 
+	// the album of the year
+	"txt_t_album": {"a családi album"},
+	"txt_al_find": {"az év fogása: "},
+
 	// the year's end
 	"txt_es_over":   {"vége az évnek. még mindig tölt..."},
 	"txt_es_broke":  {"elfogyott a pénz. vége az évnek."},
@@ -434,7 +438,6 @@ var hungarian = map[string][]string{
 	"txt_es_all":    {"mind megvan: +$1000"},
 	"txt_es_score":  {"pontszám"},
 	"txt_es_record": {"rekord, "},
-	"txt_es_home":   {"...és otthon"},
 	"txt_es_new":    {"új rekord! a neved:"},
 	"txt_ro_empty":  {"-"},
 	"txt_ro_grails": {" grál"},
@@ -484,16 +487,14 @@ var hungarian = map[string][]string{
 		"füstöl. rosszabbul jön vissza.", "tart. se jobb, se rosszabb.", "tiszta pontok. egy fokkal jobb.",
 		"tökéletes. mintha gyári lenne.",
 	},
-	"tx_epil": {
-		"lili még mindig kérdez a régi", "lili segített a standodon.", "lili jobban viszi a standot, mint",
-		"lili a barátaival volt egész évben.",
+	"tx_album": {
+		"lili még mindig kérdez a régi\ngépekről. talán jövőre.",
+		"lili segített a standodon.\nsaját c64-et kér a szülinapjára.",
+		"lili jobban viszi a standot, mint\nte. a neve: still loading.",
+		"lili a barátaival volt egész évben.\na garázs előtte mindig zárva volt.",
+		"alex szerint kicsi a garázs.\nde mosolyogva mondja.",
+		"alex már nem kérdezi, mikor\nérsz haza. ennél nincs rosszabb.",
 	},
-	"tx_epil2": {
-		"gépekről. talán jövőre.", "saját c64-et kér a szülinapjára.", "te. a neve: still loading.",
-		"a garázs előtte mindig zárva volt.",
-	},
-	"tx_epia":  {"alex szerint kicsi a garázs.", "alex már nem kérdezi, mikor"},
-	"tx_epia2": {"de mosolyogva mondja.", "érsz haza. ennél nincs rosszabb."},
 
 	"story_text": {
 		"2027-et írunk. az 1982-es gépek",

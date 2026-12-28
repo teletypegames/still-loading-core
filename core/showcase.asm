@@ -35,6 +35,17 @@ showcase_has:
     and tmp1
     rts
 
+; ---- grail A into the showcase: Z clear when it was there already ----
+showcase_add:
+    jsr showcase_has
+    bne sca_done
+    lda rec_showcase,x
+    ora tmp1
+    sta rec_showcase,x
+    lda #0
+sca_done:
+    rts
+
 ; ---- a grail of the year the player has not seen the screen of: carry set, A its number ----
 grail_new:
     lda #0
@@ -72,11 +83,8 @@ grail_screen:
     +sfx SFX_CASH
     jsr grail_show
     lda sc_grail
-    jsr showcase_has
+    jsr showcase_add
     bne gsc_menu         ; there since an earlier year
-    lda rec_showcase,x
-    ora tmp1
-    sta rec_showcase,x
     jsr rec_save
 gsc_menu:
     jmp ok_menu
