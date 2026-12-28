@@ -33,58 +33,6 @@ TRADE_GRAIL        = 128
 NUM_STALLS         = 4
 NUM_JOBS           = 4
 
-tx_item_0: !scr "c64 breadbin" : !byte 0
-tx_item_1: !scr "c64c" : !byte 0
-tx_item_2: !scr "c64 aldi" : !byte 0
-tx_item_3: !scr "sx-64" : !byte 0
-tx_item_4: !scr "c128" : !byte 0
-tx_item_5: !scr "c128d" : !byte 0
-tx_item_6: !scr "vic-20" : !byte 0
-tx_item_7: !scr "c16" : !byte 0
-tx_item_8: !scr "plus/4" : !byte 0
-tx_item_9: !scr "amiga 500" : !byte 0
-tx_item_10: !scr "amiga 1200" : !byte 0
-tx_item_11: !scr "c64 games system" : !byte 0
-tx_item_12: !scr "1541" : !byte 0
-tx_item_13: !scr "1541-ii" : !byte 0
-tx_item_14: !scr "1571" : !byte 0
-tx_item_15: !scr "1581" : !byte 0
-tx_item_16: !scr "datasette 1530" : !byte 0
-tx_item_17: !scr "1702 monitor" : !byte 0
-tx_item_18: !scr "1701 monitor" : !byte 0
-tx_item_19: !scr "1084s monitor" : !byte 0
-tx_item_20: !scr "action replay 6" : !byte 0
-tx_item_21: !scr "final cart. iii" : !byte 0
-tx_item_22: !scr "epyx fastload" : !byte 0
-tx_item_23: !scr "easyflash 3" : !byte 0
-tx_item_24: !scr "kung fu flash" : !byte 0
-tx_item_25: !scr "magic desk" : !byte 0
-tx_item_26: !scr "sid 6581" : !byte 0
-tx_item_27: !scr "sid 8580" : !byte 0
-tx_item_28: !scr "vic-ii 6569" : !byte 0
-tx_item_29: !scr "pla 906114" : !byte 0
-tx_item_30: !scr "competition pro" : !byte 0
-tx_item_31: !scr "quickshot ii" : !byte 0
-tx_item_32: !scr "speedking" : !byte 0
-tx_item_33: !scr "1351 mouse" : !byte 0
-tx_item_34: !scr "boulder dash" : !byte 0
-tx_item_35: !scr "impossible mission" : !byte 0
-tx_item_36: !scr "maniac mansion" : !byte 0
-tx_item_37: !scr "last ninja 2" : !byte 0
-tx_item_38: !scr "geos 2.0" : !byte 0
-tx_item_39: !scr "turrican ii" : !byte 0
-tx_item_40: !scr "ultimate 64" : !byte 0
-tx_item_41: !scr "c64 ultimate" : !byte 0
-tx_item_42: !scr "sd2iec" : !byte 0
-tx_item_43: !scr "1541 ultimate ii+" : !byte 0
-tx_item_44: !scr "golden c64" : !byte 0
-tx_item_45: !scr "c65 prototype" : !byte 0
-tx_item_46: !scr "commodore lcd" : !byte 0
-tx_item_47: !scr "c900 prototype" : !byte 0
-tx_item_48: !scr "max machine" : !byte 0
-tx_item_49: !scr "pet 2001 chiclet" : !byte 0
-tx_item_50: !scr "amiga sidecar" : !byte 0
-tx_item_51: !scr "sealed elite" : !byte 0
 item_name_lo:
     !byte <tx_item_0, <tx_item_1, <tx_item_2, <tx_item_3, <tx_item_4, <tx_item_5, <tx_item_6, <tx_item_7
     !byte <tx_item_8, <tx_item_9, <tx_item_10, <tx_item_11, <tx_item_12, <tx_item_13, <tx_item_14, <tx_item_15
@@ -128,23 +76,10 @@ item_grail:
     !byte 1, 1, 1, 1
 cond_pct:
     !byte 15, 35, 60, 85, 100
-tx_cond_0: !scr "wreck" : !byte 0
-tx_cond_1: !scr "poor" : !byte 0
-tx_cond_2: !scr "fair" : !byte 0
-tx_cond_3: !scr "good" : !byte 0
-tx_cond_4: !scr "mint" : !byte 0
 tx_cond_lo:
     !byte <tx_cond_0, <tx_cond_1, <tx_cond_2, <tx_cond_3, <tx_cond_4
 tx_cond_hi:
     !byte >tx_cond_0, >tx_cond_1, >tx_cond_2, >tx_cond_3, >tx_cond_4
-tx_cat_0: !scr "c64s" : !byte 0
-tx_cat_1: !scr "drives" : !byte 0
-tx_cat_2: !scr "monitors" : !byte 0
-tx_cat_3: !scr "carts" : !byte 0
-tx_cat_4: !scr "chips" : !byte 0
-tx_cat_5: !scr "joys" : !byte 0
-tx_cat_6: !scr "games" : !byte 0
-tx_cat_7: !scr "modern" : !byte 0
 tx_cat_lo:
     !byte <tx_cat_0, <tx_cat_1, <tx_cat_2, <tx_cat_3, <tx_cat_4, <tx_cat_5, <tx_cat_6, <tx_cat_7
 tx_cat_hi:
@@ -153,22 +88,10 @@ coll_likes:
     !byte 10, 1, 16, 96, 128, 255
 coll_minrep:
     !byte 0, 0, 0, 0, 1, 3
-tx_coll_0: !scr "dutch dirk" : !byte 0
-tx_coll_1: !scr "amiga annie" : !byte 0
-tx_coll_2: !scr "sid sally" : !byte 0
-tx_coll_3: !scr "tape tom" : !byte 0
-tx_coll_4: !scr "modern mia" : !byte 0
-tx_coll_5: !scr "old janos" : !byte 0
 tx_coll_lo:
     !byte <tx_coll_0, <tx_coll_1, <tx_coll_2, <tx_coll_3, <tx_coll_4, <tx_coll_5
 tx_coll_hi:
     !byte >tx_coll_0, >tx_coll_1, >tx_coll_2, >tx_coll_3, >tx_coll_4, >tx_coll_5
-tx_collint_0: !scr "carts, drives" : !byte 0
-tx_collint_1: !scr "machines" : !byte 0
-tx_collint_2: !scr "chips" : !byte 0
-tx_collint_3: !scr "games, joysticks" : !byte 0
-tx_collint_4: !scr "modern kit" : !byte 0
-tx_collint_5: !scr "anything rare" : !byte 0
 tx_collint_lo:
     !byte <tx_collint_0, <tx_collint_1, <tx_collint_2, <tx_collint_3, <tx_collint_4, <tx_collint_5
 tx_collint_hi:
@@ -181,44 +104,12 @@ fam_cost_lo:
     !byte 40, 50, 60, 44, 120, 0, 0, 30, 10, 0, 15, 40, 45, 0, 40, 15
 fam_cost_hi:
     !byte 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-tx_fam_0: !scr "alex's birthday" : !byte 0
-tx_fam_1: !scr "lili's birthday" : !byte 0
-tx_fam_2: !scr "anniversary" : !byte 0
-tx_fam_3: !scr "summer holiday" : !byte 0
-tx_fam_4: !scr "christmas eve" : !byte 0
-tx_fam_5: !scr "lili's school play" : !byte 0
-tx_fam_6: !scr "parents' evening" : !byte 0
-tx_fam_7: !scr "grandparents visit" : !byte 0
-tx_fam_8: !scr "lili is sick" : !byte 0
-tx_fam_9: !scr "lili's football match" : !byte 0
-tx_fam_10: !scr "lili's science fair" : !byte 0
-tx_fam_11: !scr "dinner with friends" : !byte 0
-tx_fam_12: !scr "zoo trip" : !byte 0
-tx_fam_13: !scr "garden day" : !byte 0
-tx_fam_14: !scr "camping weekend" : !byte 0
-tx_fam_15: !scr "movie night" : !byte 0
 tx_fam_lo:
     !byte <tx_fam_0, <tx_fam_1, <tx_fam_2, <tx_fam_3, <tx_fam_4, <tx_fam_5, <tx_fam_6, <tx_fam_7
     !byte <tx_fam_8, <tx_fam_9, <tx_fam_10, <tx_fam_11, <tx_fam_12, <tx_fam_13, <tx_fam_14, <tx_fam_15
 tx_fam_hi:
     !byte >tx_fam_0, >tx_fam_1, >tx_fam_2, >tx_fam_3, >tx_fam_4, >tx_fam_5, >tx_fam_6, >tx_fam_7
     !byte >tx_fam_8, >tx_fam_9, >tx_fam_10, >tx_fam_11, >tx_fam_12, >tx_fam_13, >tx_fam_14, >tx_fam_15
-tx_famline_0: !byte $22 : !scr "just us tonight. no cables." : !byte $22 : !byte 0
-tx_famline_1: !byte $22 : !scr "will you come to my party?" : !byte $22 : !byte 0
-tx_famline_2: !byte $22 : !scr "table for two at eight." : !byte $22 : !byte 0
-tx_famline_3: !byte $22 : !scr "the lake house, all three of us." : !byte $22 : !byte 0
-tx_famline_4: !byte $22 : !scr "phones and soldering irons off." : !byte $22 : !byte 0
-tx_famline_5: !byte $22 : !scr "you promised you'd come." : !byte $22 : !byte 0
-tx_famline_6: !byte $22 : !scr "the teacher wants both of us." : !byte $22 : !byte 0
-tx_famline_7: !byte $22 : !scr "they drive four hours for this." : !byte $22 : !byte 0
-tx_famline_8: !byte $22 : !scr "can you stay home with me?" : !byte $22 : !byte 0
-tx_famline_9: !byte $22 : !scr "i'm in goal this time!" : !byte $22 : !byte 0
-tx_famline_10: !byte $22 : !scr "my volcano needs an assistant." : !byte $22 : !byte 0
-tx_famline_11: !byte $22 : !scr "they keep asking where you are." : !byte $22 : !byte 0
-tx_famline_12: !byte $22 : !scr "lili wants the penguins. sunday?" : !byte $22 : !byte 0
-tx_famline_13: !byte $22 : !scr "the hedge won't cut itself." : !byte $22 : !byte 0
-tx_famline_14: !byte $22 : !scr "tent, stars, no wifi. yes?" : !byte $22 : !byte 0
-tx_famline_15: !byte $22 : !scr "popcorn's ready. coming?" : !byte $22 : !byte 0
 tx_famline_lo:
     !byte <tx_famline_0, <tx_famline_1, <tx_famline_2, <tx_famline_3, <tx_famline_4, <tx_famline_5, <tx_famline_6, <tx_famline_7
     !byte <tx_famline_8, <tx_famline_9, <tx_famline_10, <tx_famline_11, <tx_famline_12, <tx_famline_13, <tx_famline_14, <tx_famline_15
@@ -227,18 +118,10 @@ tx_famline_hi:
     !byte >tx_famline_8, >tx_famline_9, >tx_famline_10, >tx_famline_11, >tx_famline_12, >tx_famline_13, >tx_famline_14, >tx_famline_15
 work_kind:
     !byte 0, 1, 0, 1
-tx_work_0: !scr "overtime offer" : !byte 0
-tx_work_1: !scr "weekend deadline" : !byte 0
-tx_work_2: !scr "server migration" : !byte 0
-tx_work_3: !scr "audit saturday" : !byte 0
 tx_work_lo:
     !byte <tx_work_0, <tx_work_1, <tx_work_2, <tx_work_3
 tx_work_hi:
     !byte >tx_work_0, >tx_work_1, >tx_work_2, >tx_work_3
-tx_workline_0: !byte $22 : !scr "stay late all week? +150." : !byte $22 : !byte 0
-tx_workline_1: !byte $22 : !scr "the release ships monday. be here." : !byte $22 : !byte 0
-tx_workline_2: !byte $22 : !scr "night shift thursday? +150." : !byte $22 : !byte 0
-tx_workline_3: !byte $22 : !scr "the auditors come saturday." : !byte $22 : !byte 0
 tx_workline_lo:
     !byte <tx_workline_0, <tx_workline_1, <tx_workline_2, <tx_workline_3
 tx_workline_hi:
@@ -252,30 +135,6 @@ news_a:
 news_b:
     !byte 60, 50, 4, 15, 30, 246, 0, 221, 25, 50, 20, 45, 3, 226, 20, 231
     !byte 220, 25, 0, 20, 30, 206, 4, 236
-tx_news1_0: !scr "influencer " : !byte $22 : !scr "retrochad" : !byte $22 : !scr " unboxes" : !byte 0
-tx_news1_1: !scr "scalper bots corner the sid" : !byte 0
-tx_news1_2: !scr "ai fakes flood bidbox:" : !byte 0
-tx_news1_3: !scr "subscription emulator" : !byte 0
-tx_news1_4: !scr "a new c64-compatible machine" : !byte 0
-tx_news1_5: !scr "heatwave: everyone is" : !byte 0
-tx_news1_6: !scr "the local retro club" : !byte 0
-tx_news1_7: !byte $22 : !scr "cartridge hoarder" : !byte $22 : !scr " dumps" : !byte 0
-tx_news1_8: !scr "a museum opens a commodore" : !byte 0
-tx_news1_9: !scr "retro youtuber declares" : !byte 0
-tx_news1_10: !scr "tax refund arrives." : !byte 0
-tx_news1_11: !scr "crypto bros discover" : !byte 0
-tx_news1_12: !scr "chip fab rumour: " : !byte $22 : !scr "new old" : !byte 0
-tx_news1_13: !scr "monitor shipping costs" : !byte 0
-tx_news1_14: !scr "a classic game gets a" : !byte 0
-tx_news1_15: !byte $22 : !scr "fpga is cheating" : !byte $22 : !scr " thread" : !byte 0
-tx_news1_16: !scr "the car needs new tyres." : !byte 0
-tx_news1_17: !scr "a demo party is" : !byte 0
-tx_news1_18: !scr "flea market in the next" : !byte 0
-tx_news1_19: !scr "amiga fans out-bid c64" : !byte 0
-tx_news1_20: !scr "a big retro magazine" : !byte 0
-tx_news1_21: !scr "washing machine breaks." : !byte 0
-tx_news1_22: !byte $22 : !scr "sealed" : !byte $22 : !scr " games on bidbox" : !byte 0
-tx_news1_23: !scr "joystick repair kits sell" : !byte 0
 tx_news1_lo:
     !byte <tx_news1_0, <tx_news1_1, <tx_news1_2, <tx_news1_3, <tx_news1_4, <tx_news1_5, <tx_news1_6, <tx_news1_7
     !byte <tx_news1_8, <tx_news1_9, <tx_news1_10, <tx_news1_11, <tx_news1_12, <tx_news1_13, <tx_news1_14, <tx_news1_15
@@ -284,30 +143,6 @@ tx_news1_hi:
     !byte >tx_news1_0, >tx_news1_1, >tx_news1_2, >tx_news1_3, >tx_news1_4, >tx_news1_5, >tx_news1_6, >tx_news1_7
     !byte >tx_news1_8, >tx_news1_9, >tx_news1_10, >tx_news1_11, >tx_news1_12, >tx_news1_13, >tx_news1_14, >tx_news1_15
     !byte >tx_news1_16, >tx_news1_17, >tx_news1_18, >tx_news1_19, >tx_news1_20, >tx_news1_21, >tx_news1_22, >tx_news1_23
-tx_news2_0: !scr "a datasette live." : !byte 0
-tx_news2_1: !scr "market. 6581s vanish in" : !byte 0
-tx_news2_2: !byte $22 : !scr "mint" : !byte $22 : !scr " c64s that never" : !byte 0
-tx_news2_3: !scr "launches: " : !byte $22 : !scr "your childhood," : !byte 0
-tx_news2_4: !scr "ships to happy buyers" : !byte 0
-tx_news2_5: !scr "retrobriting on the" : !byte 0
-tx_news2_6: !scr "announces a surprise" : !byte 0
-tx_news2_7: !scr "2000 carts on bidbox" : !byte 0
-tx_news2_8: !scr "wing. visitors queue" : !byte 0
-tx_news2_9: !scr "joysticks " : !byte $22 : !scr "the new vinyl" : !byte $22 : !scr "." : !byte 0
-tx_news2_10: !scr "alex says: " : !byte $22 : !scr "half of it is" : !byte 0
-tx_news2_11: !scr "boxed games. prices" : !byte 0
-tx_news2_12: !scr "stock" : !byte $22 : !scr " sids turn out to" : !byte 0
-tx_news2_13: !scr "triple. nobody wants" : !byte 0
-tx_news2_14: !scr "loving re-release." : !byte 0
-tx_news2_15: !scr "hits 4000 replies." : !byte 0
-tx_news2_16: !byte 0
-tx_news2_17: !scr "announced. everyone wants" : !byte 0
-tx_news2_18: !scr "town moves to saturday." : !byte 0
-tx_news2_19: !scr "fans for the first time." : !byte 0
-tx_news2_20: !scr "runs a cartridge special." : !byte 0
-tx_news2_21: !scr "alex: " : !byte $22 : !scr "that comes first." : !byte $22 : !byte 0
-tx_news2_22: !scr "turn out to be shrink-" : !byte 0
-tx_news2_23: !scr "out. broken sticks are" : !byte 0
 tx_news2_lo:
     !byte <tx_news2_0, <tx_news2_1, <tx_news2_2, <tx_news2_3, <tx_news2_4, <tx_news2_5, <tx_news2_6, <tx_news2_7
     !byte <tx_news2_8, <tx_news2_9, <tx_news2_10, <tx_news2_11, <tx_news2_12, <tx_news2_13, <tx_news2_14, <tx_news2_15
@@ -316,30 +151,6 @@ tx_news2_hi:
     !byte >tx_news2_0, >tx_news2_1, >tx_news2_2, >tx_news2_3, >tx_news2_4, >tx_news2_5, >tx_news2_6, >tx_news2_7
     !byte >tx_news2_8, >tx_news2_9, >tx_news2_10, >tx_news2_11, >tx_news2_12, >tx_news2_13, >tx_news2_14, >tx_news2_15
     !byte >tx_news2_16, >tx_news2_17, >tx_news2_18, >tx_news2_19, >tx_news2_20, >tx_news2_21, >tx_news2_22, >tx_news2_23
-tx_news3_0: !scr "two million viewers." : !byte 0
-tx_news3_1: !scr "minutes." : !byte 0
-tx_news3_2: !scr "existed." : !byte 0
-tx_news3_3: !scr "4.99 a month" : !byte $22 : !scr "." : !byte 0
-tx_news3_4: !scr "worldwide." : !byte 0
-tx_news3_5: !scr "balcony." : !byte 0
-tx_news3_6: !scr "swap meet." : !byte 0
-tx_news3_7: !scr "at once." : !byte 0
-tx_news3_8: !scr "around the block." : !byte 0
-tx_news3_9: !byte 0
-tx_news3_10: !scr "mine." : !byte $22 : !byte 0
-tx_news3_11: !scr "go silly." : !byte 0
-tx_news3_12: !scr "be relabelled." : !byte 0
-tx_news3_13: !scr "a 1084s by post." : !byte 0
-tx_news3_14: !scr "the originals sell too." : !byte 0
-tx_news3_15: !scr "modern kit sales dip." : !byte 0
-tx_news3_16: !byte 0
-tx_news3_17: !scr "real drives again." : !byte 0
-tx_news3_18: !byte 0
-tx_news3_19: !scr "the forums burn." : !byte 0
-tx_news3_20: !byte 0
-tx_news3_21: !byte 0
-tx_news3_22: !scr "wrapped at home." : !byte 0
-tx_news3_23: !scr "worth less." : !byte 0
 tx_news3_lo:
     !byte <tx_news3_0, <tx_news3_1, <tx_news3_2, <tx_news3_3, <tx_news3_4, <tx_news3_5, <tx_news3_6, <tx_news3_7
     !byte <tx_news3_8, <tx_news3_9, <tx_news3_10, <tx_news3_11, <tx_news3_12, <tx_news3_13, <tx_news3_14, <tx_news3_15
@@ -348,30 +159,6 @@ tx_news3_hi:
     !byte >tx_news3_0, >tx_news3_1, >tx_news3_2, >tx_news3_3, >tx_news3_4, >tx_news3_5, >tx_news3_6, >tx_news3_7
     !byte >tx_news3_8, >tx_news3_9, >tx_news3_10, >tx_news3_11, >tx_news3_12, >tx_news3_13, >tx_news3_14, >tx_news3_15
     !byte >tx_news3_16, >tx_news3_17, >tx_news3_18, >tx_news3_19, >tx_news3_20, >tx_news3_21, >tx_news3_22, >tx_news3_23
-tx_newstag_0: !scr "drives ^^" : !byte 0
-tx_newstag_1: !scr "chips ^^" : !byte 0
-tx_newstag_2: !scr "fakes x2" : !byte 0
-tx_newstag_3: !scr "c64s ^" : !byte 0
-tx_newstag_4: !scr "modern ^" : !byte 0
-tx_newstag_5: !scr "c64s v" : !byte 0
-tx_newstag_6: !scr "market!" : !byte 0
-tx_newstag_7: !scr "carts vv" : !byte 0
-tx_newstag_8: !scr "c64s ^" : !byte 0
-tx_newstag_9: !scr "joys ^^" : !byte 0
-tx_newstag_10: !scr "+100" : !byte 0
-tx_newstag_11: !scr "games ^^" : !byte 0
-tx_newstag_12: !scr "fakes x2" : !byte 0
-tx_newstag_13: !scr "monitors vv" : !byte 0
-tx_newstag_14: !scr "games ^" : !byte 0
-tx_newstag_15: !scr "modern v" : !byte 0
-tx_newstag_16: !scr "-180" : !byte 0
-tx_newstag_17: !scr "drives ^" : !byte 0
-tx_newstag_18: !scr "market!" : !byte 0
-tx_newstag_19: !scr "c64s ^" : !byte 0
-tx_newstag_20: !scr "carts ^" : !byte 0
-tx_newstag_21: !scr "-250" : !byte 0
-tx_newstag_22: !scr "fakes x2" : !byte 0
-tx_newstag_23: !scr "joys v" : !byte 0
 tx_newstag_lo:
     !byte <tx_newstag_0, <tx_newstag_1, <tx_newstag_2, <tx_newstag_3, <tx_newstag_4, <tx_newstag_5, <tx_newstag_6, <tx_newstag_7
     !byte <tx_newstag_8, <tx_newstag_9, <tx_newstag_10, <tx_newstag_11, <tx_newstag_12, <tx_newstag_13, <tx_newstag_14, <tx_newstag_15
@@ -386,25 +173,14 @@ expo_day_hi:
     !byte 0, 0, 1
 expo_theme:
     !byte 0, 3, 6
-tx_expo_0: !scr "spring retro expo" : !byte 0
-tx_expo_1: !scr "summer cart fair" : !byte 0
-tx_expo_2: !scr "autumn games show" : !byte 0
 tx_expo_lo:
     !byte <tx_expo_0, <tx_expo_1, <tx_expo_2
 tx_expo_hi:
     !byte >tx_expo_0, >tx_expo_1, >tx_expo_2
-tx_stall_0: !scr "grandpa karl" : !byte 0
-tx_stall_1: !scr "the box lady" : !byte 0
-tx_stall_2: !scr "retro rudi" : !byte 0
-tx_stall_3: !scr "cable charlie" : !byte 0
 tx_stall_lo:
     !byte <tx_stall_0, <tx_stall_1, <tx_stall_2, <tx_stall_3
 tx_stall_hi:
     !byte >tx_stall_0, >tx_stall_1, >tx_stall_2, >tx_stall_3
-tx_stallblurb_0: !scr "old computers" : !byte 0
-tx_stallblurb_1: !scr "mystery boxes" : !byte 0
-tx_stallblurb_2: !scr "dealer, pricey" : !byte 0
-tx_stallblurb_3: !scr "parts and carts" : !byte 0
 tx_stallblurb_lo:
     !byte <tx_stallblurb_0, <tx_stallblurb_1, <tx_stallblurb_2, <tx_stallblurb_3
 tx_stallblurb_hi:
@@ -415,10 +191,6 @@ stall_min:
     !byte 70, 0, 88, 80
 stall_cats:
     !byte 71, 0, 255, 56
-tx_job_0: !scr "clean & test" : !byte 0
-tx_job_1: !scr "recap board" : !byte 0
-tx_job_2: !scr "retrobrite" : !byte 0
-tx_job_3: !scr "swap chips" : !byte 0
 tx_job_lo:
     !byte <tx_job_0, <tx_job_1, <tx_job_2, <tx_job_3
 tx_job_hi:
@@ -429,16 +201,10 @@ job_days:
     !byte 1, 3, 4, 1
 job_cats:
     !byte 255, 135, 7, 1
-tx_bidder_0: !scr "retro-reggie" : !byte 0
-tx_bidder_1: !scr "scalpr-9000" : !byte 0
-tx_bidder_2: !scr "amiga-annie" : !byte 0
 tx_bidder_lo:
     !byte <tx_bidder_0, <tx_bidder_1, <tx_bidder_2
 tx_bidder_hi:
     !byte >tx_bidder_0, >tx_bidder_1, >tx_bidder_2
-tx_bidderblurb_0: !scr "collector, careful" : !byte 0
-tx_bidderblurb_1: !scr "bot, snipes late" : !byte 0
-tx_bidderblurb_2: !scr "collector, all in" : !byte 0
 tx_bidderblurb_lo:
     !byte <tx_bidderblurb_0, <tx_bidderblurb_1, <tx_bidderblurb_2
 tx_bidderblurb_hi:
@@ -455,9 +221,6 @@ len_news:
     !byte 4, 9, 14
 len_appears:
     !byte 2, 3, 3
-tx_len_0: !scr "short" : !byte 0
-tx_len_1: !scr "normal" : !byte 0
-tx_len_2: !scr "long" : !byte 0
 tx_len_lo:
     !byte <tx_len_0, <tx_len_1, <tx_len_2
 tx_len_hi:
@@ -466,34 +229,759 @@ month_start_lo:
     !byte 0, 31, 59, 90, 120, 151, 181, 212, 243, 17, 48, 78, 109
 month_start_hi:
     !byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1
-tx_month_0: !scr "jan" : !byte 0
-tx_month_1: !scr "feb" : !byte 0
-tx_month_2: !scr "mar" : !byte 0
-tx_month_3: !scr "apr" : !byte 0
-tx_month_4: !scr "may" : !byte 0
-tx_month_5: !scr "jun" : !byte 0
-tx_month_6: !scr "jul" : !byte 0
-tx_month_7: !scr "aug" : !byte 0
-tx_month_8: !scr "sep" : !byte 0
-tx_month_9: !scr "oct" : !byte 0
-tx_month_10: !scr "nov" : !byte 0
-tx_month_11: !scr "dec" : !byte 0
 tx_month_lo:
     !byte <tx_month_0, <tx_month_1, <tx_month_2, <tx_month_3, <tx_month_4, <tx_month_5, <tx_month_6, <tx_month_7
     !byte <tx_month_8, <tx_month_9, <tx_month_10, <tx_month_11
 tx_month_hi:
     !byte >tx_month_0, >tx_month_1, >tx_month_2, >tx_month_3, >tx_month_4, >tx_month_5, >tx_month_6, >tx_month_7
     !byte >tx_month_8, >tx_month_9, >tx_month_10, >tx_month_11
-tx_day_0: !scr "mon" : !byte 0
-tx_day_1: !scr "tue" : !byte 0
-tx_day_2: !scr "wed" : !byte 0
-tx_day_3: !scr "thu" : !byte 0
-tx_day_4: !scr "fri" : !byte 0
-tx_day_5: !scr "sat" : !byte 0
-tx_day_6: !scr "sun" : !byte 0
 tx_day_lo:
     !byte <tx_day_0, <tx_day_1, <tx_day_2, <tx_day_3, <tx_day_4, <tx_day_5, <tx_day_6
 tx_day_hi:
     !byte >tx_day_0, >tx_day_1, >tx_day_2, >tx_day_3, >tx_day_4, >tx_day_5, >tx_day_6
 raise_steps:
     !byte 10, 30
+tx_monthname_lo:
+    !byte <tx_monthname_0, <tx_monthname_1, <tx_monthname_2, <tx_monthname_3, <tx_monthname_4, <tx_monthname_5, <tx_monthname_6, <tx_monthname_7
+    !byte <tx_monthname_8, <tx_monthname_9, <tx_monthname_10, <tx_monthname_11
+tx_monthname_hi:
+    !byte >tx_monthname_0, >tx_monthname_1, >tx_monthname_2, >tx_monthname_3, >tx_monthname_4, >tx_monthname_5, >tx_monthname_6, >tx_monthname_7
+    !byte >tx_monthname_8, >tx_monthname_9, >tx_monthname_10, >tx_monthname_11
+tx_mon1_lo:
+    !byte <tx_mon1_0, <tx_mon1_1, <tx_mon1_2, <tx_mon1_3, <tx_mon1_4, <tx_mon1_5, <tx_mon1_6, <tx_mon1_7
+    !byte <tx_mon1_8, <tx_mon1_9, <tx_mon1_10, <tx_mon1_11
+tx_mon1_hi:
+    !byte >tx_mon1_0, >tx_mon1_1, >tx_mon1_2, >tx_mon1_3, >tx_mon1_4, >tx_mon1_5, >tx_mon1_6, >tx_mon1_7
+    !byte >tx_mon1_8, >tx_mon1_9, >tx_mon1_10, >tx_mon1_11
+tx_alexline_lo:
+    !byte <tx_alexline_0, <tx_alexline_1
+tx_alexline_hi:
+    !byte >tx_alexline_0, >tx_alexline_1
+tx_lililine_lo:
+    !byte <tx_lililine_0, <tx_lililine_1, <tx_lililine_2, <tx_lililine_3
+tx_lililine_hi:
+    !byte >tx_lililine_0, >tx_lililine_1, >tx_lililine_2, >tx_lililine_3
+tx_lilimkt_lo:
+    !byte <tx_lilimkt_0, <tx_lilimkt_1, <tx_lilimkt_2, <tx_lilimkt_3
+tx_lilimkt_hi:
+    !byte >tx_lilimkt_0, >tx_lilimkt_1, >tx_lilimkt_2, >tx_lilimkt_3
+tx_lenhint_lo:
+    !byte <tx_lenhint_0, <tx_lenhint_1, <tx_lenhint_2
+tx_lenhint_hi:
+    !byte >tx_lenhint_0, >tx_lenhint_1, >tx_lenhint_2
+tx_jobnote_lo:
+    !byte <tx_jobnote_0, <tx_jobnote_1, <tx_jobnote_2, <tx_jobnote_3
+tx_jobnote_hi:
+    !byte >tx_jobnote_0, >tx_jobnote_1, >tx_jobnote_2, >tx_jobnote_3
+tx_solder_lo:
+    !byte <tx_solder_0, <tx_solder_1, <tx_solder_2, <tx_solder_3
+tx_solder_hi:
+    !byte >tx_solder_0, >tx_solder_1, >tx_solder_2, >tx_solder_3
+tx_epil_lo:
+    !byte <tx_epil_0, <tx_epil_1, <tx_epil_2, <tx_epil_3
+tx_epil_hi:
+    !byte >tx_epil_0, >tx_epil_1, >tx_epil_2, >tx_epil_3
+tx_epil2_lo:
+    !byte <tx_epil2_0, <tx_epil2_1, <tx_epil2_2, <tx_epil2_3
+tx_epil2_hi:
+    !byte >tx_epil2_0, >tx_epil2_1, >tx_epil2_2, >tx_epil2_3
+tx_epia_lo:
+    !byte <tx_epia_0, <tx_epia_1
+tx_epia_hi:
+    !byte >tx_epia_0, >tx_epia_1
+tx_epia2_lo:
+    !byte <tx_epia2_0, <tx_epia2_1
+tx_epia2_hi:
+    !byte >tx_epia2_0, >tx_epia2_1
+TEXT_TOKEN = $40
+text_first:
+    !byte 5, 19, 20, 20, 15, 1, 66, 9, 1, 4, 5, 15, 1, 32, 15, 12
+    !byte 15, 18, 19, 58, 9, 46, 3, 12, 2, 5, 12, 44, 25, 1, 19, 13
+    !byte 1, 11, 68, 25, 13, 72, 3, 19, 20, 71, 2, 90, 9, 14, 24, 74
+    !byte 3, 4, 14, 18, 20, 77, 5, 9, 18, 19, 15, 6, 18, 20, 87, 92
+    !byte 12, 18, 19, 20, 78, 106, 1, 1, 13, 15, 20, 21, 92, 13, 13, 20
+    !byte 3, 25, 54, 4, 2, 3, 8, 23, 46, 66, 71, 126, 133, 142, 3, 16
+    !byte 22, 23, 72, 84, 1, 1, 5, 12, 13, 14, 16, 81, 88, 122, 145, 1
+    !byte 6, 6, 10, 23, 82, 102, 1, 2, 3, 5, 7, 19, 23, 48, 49, 100
+    !byte 105, 183, 1, 3, 5, 5, 19, 19, 21, 71, 98, 114, 157, 2, 7, 7
+    !byte 8, 16, 23, 45, 137, 3, 6, 7, 18, 20, 22, 39, 50, 68, 93, 123
+    !byte 135, 171, 191, 214, 2, 2, 9, 9, 9, 11, 12, 14, 16, 20, 20, 65
+    !byte 69, 72, 75, 77, 94, 102, 105, 109, 113, 114, 156, 188, 203, 215, 4
+text_second:
+    !byte 32, 32, 8, 32, 14, 18, 64, 14, 14, 32, 18, 21, 32, 32, 18, 5
+    !byte 32, 5, 20, 32, 20, 32, 8, 9, 15, 14, 12, 32, 75, 25, 5, 5
+    !byte 67, 5, 32, 32, 1, 73, 15, 8, 9, 7, 9, 32, 67, 15, 32, 32
+    !byte 1, 5, 5, 9, 80, 77, 13, 65, 32, 46, 6, 1, 15, 65, 87, 32
+    !byte 1, 1, 9, 5, 32, 4, 12, 79, 9, 12, 1, 14, 120, 68, 69, 15
+    !byte 11, 5, 52, 93, 21, 146, 15, 9, 34, 32, 5, 32, 88, 97, 69, 15
+    !byte 5, 78, 32, 118, 7, 19, 4, 15, 15, 32, 32, 20, 15, 32, 69, 95
+    !byte 9, 132, 15, 32, 9, 13, 4, 89, 68, 12, 15, 91, 72, 48, 53, 86
+    !byte 32, 86, 21, 104, 22, 24, 67, 85, 13, 32, 70, 24, 20, 1, 129, 175
+    !byte 1, 5, 8, 32, 4, 5, 79, 69, 80, 21, 64, 65, 48, 5, 65, 97
+    !byte 110, 216, 154, 76, 5, 79, 3, 12, 16, 32, 64, 80, 21, 20, 85, 30
+    !byte 64, 4, 67, 32, 107, 12, 46, 67, 3, 179, 110, 125, 67, 164, 74
+tx_item_0: !byte $95,$20,$02,$51,$b6,$02,$47,$00
+tx_item_1: !byte $95,$03,$00
+tx_item_2: !byte $95,$20,$86,$04,$09,$00
+tx_item_3: !byte $13,$18,$2d,$92,$00
+tx_item_4: !byte $03,$31,$32,$38,$00
+tx_item_5: !byte $03,$31,$32,$38,$04,$00
+tx_item_6: !byte $16,$e6,$2d,$dc,$00
+tx_item_7: !byte $03,$31,$36,$00
+tx_item_8: !byte $10,$0c,$15,$13,$2f,$34,$00
+tx_item_9: !byte $01,$88,$07,$4c,$35,$bd,$00
+tx_item_10: !byte $01,$88,$07,$4c,$31,$32,$bd,$00
+tx_item_11: !byte $95,$20,$cf,$41,$13,$19,$52,$76,$00
+tx_item_12: !byte $be,$34,$31,$00
+tx_item_13: !byte $be,$34,$31,$2d,$09,$09,$00
+tx_item_14: !byte $be,$37,$31,$00
+tx_item_15: !byte $be,$38,$31,$00
+tx_item_16: !byte $04,$01,$8a,$5e,$ed,$40,$be,$33,$30,$00
+tx_item_17: !byte $31,$37,$30,$32,$20,$8d,$54,$4e,$00
+tx_item_18: !byte $31,$37,$30,$31,$20,$8d,$54,$4e,$00
+tx_item_19: !byte $31,$30,$38,$34,$41,$8d,$54,$4e,$00
+tx_item_20: !byte $01,$c3,$62,$51,$10,$0c,$5d,$20,$36,$00
+tx_item_21: !byte $06,$47,$86,$20,$9e,$ee,$09,$09,$09,$00
+tx_item_22: !byte $05,$10,$19,$6e,$7b,$52,$a7,$b6,$00
+tx_item_23: !byte $05,$a5,$19,$06,$80,$67,$20,$33,$00
+tx_item_24: !byte $0b,$8b,$07,$20,$06,$15,$20,$06,$80,$67,$00
+tx_item_25: !byte $64,$07,$e6,$20,$71,$13,$0b,$00
+tx_item_26: !byte $82,$49,$36,$35,$38,$31,$00
+tx_item_27: !byte $82,$49,$38,$35,$38,$30,$00
+tx_item_28: !byte $16,$e6,$2d,$09,$09,$20,$36,$35,$36,$39,$00
+tx_item_29: !byte $10,$0c,$4c,$39,$30,$36,$31,$31,$34,$00
+tx_item_30: !byte $b5,$d1,$14,$54,$09,$62,$10,$7c,$00
+tx_item_31: !byte $11,$15,$09,$90,$67,$0f,$43,$09,$09,$00
+tx_item_32: !byte $13,$d1,$a6,$0b,$69,$00
+tx_item_33: !byte $31,$33,$35,$31,$20,$0d,$4b,$5e,$00
+tx_item_34: !byte $02,$4b,$0c,$04,$6f,$04,$01,$67,$00
+tx_item_35: !byte $09,$0d,$9f,$13,$82,$02,$ea,$88,$13,$82,$44,$00
+tx_item_36: !byte $0d,$48,$09,$01,$03,$20,$0d,$48,$82,$44,$00
+tx_item_37: !byte $80,$c6,$0e,$47,$0a,$4c,$32,$00
+tx_item_38: !byte $07,$05,$0f,$41,$32,$2e,$30,$00
+tx_item_39: !byte $d9,$12,$73,$03,$a2,$09,$09,$00
+tx_item_40: !byte $15,$0c,$68,$64,$14,$40,$92,$00
+tx_item_41: !byte $95,$20,$15,$0c,$68,$64,$83,$00
+tx_item_42: !byte $13,$04,$32,$09,$05,$03,$00
+tx_item_43: !byte $be,$34,$31,$20,$15,$0c,$68,$64,$14,$40,$09,$09,$2b,$00
+tx_item_44: !byte $07,$d4,$59,$20,$95,$00
+tx_item_45: !byte $03,$36,$35,$20,$10,$7c,$8f,$14,$19,$d1,$00
+tx_item_46: !byte $b5,$a8,$04,$4e,$40,$0c,$03,$04,$00
+tx_item_47: !byte $03,$39,$bd,$20,$10,$7c,$8f,$14,$19,$d1,$00
+tx_item_48: !byte $64,$6e,$e2,$00
+tx_item_49: !byte $d1,$43,$32,$bd,$31,$20,$56,$e6,$4f,$14,$00
+tx_item_50: !byte $01,$88,$07,$4c,$82,$71,$9e,$00
+tx_item_51: !byte $5e,$87,$49,$b9,$54,$05,$00
+tx_cond_0: !byte $17,$51,$90,$00
+tx_cond_1: !byte $9f,$4e,$00
+tx_cond_2: !byte $7b,$09,$12,$00
+tx_cond_3: !byte $ba,$0f,$04,$00
+tx_cond_4: !byte $0d,$47,$14,$00
+tx_cat_0: !byte $95,$13,$00
+tx_cat_1: !byte $04,$73,$a0,$13,$00
+tx_cat_2: !byte $8d,$54,$4e,$13,$00
+tx_cat_3: !byte $9e,$14,$13,$00
+tx_cat_4: !byte $56,$e8,$13,$00
+tx_cat_5: !byte $b2,$19,$13,$00
+tx_cat_6: !byte $cf,$13,$00
+tx_cat_7: !byte $a8,$fe,$0e,$00
+tx_coll_0: !byte $04,$15,$14,$56,$20,$04,$09,$12,$0b,$00
+tx_coll_1: !byte $01,$88,$07,$4c,$48,$0e,$09,$05,$00
+tx_coll_2: !byte $82,$49,$13,$01,$5a,$19,$00
+tx_coll_3: !byte $8a,$10,$40,$8f,$0d,$00
+tx_coll_4: !byte $a8,$fe,$a9,$88,$01,$00
+tx_coll_5: !byte $89,$49,$0a,$48,$0f,$13,$00
+tx_collint_0: !byte $9e,$14,$bb,$04,$73,$a0,$13,$00
+tx_collint_1: !byte $e2,$13,$00
+tx_collint_2 = tx_cat_4
+tx_collint_3: !byte $cf,$bb,$b2,$19,$b4,$90,$13,$00
+tx_collint_4: !byte $a8,$fe,$a9,$0b,$54,$00
+tx_collint_5: !byte $48,$19,$42,$c0,$12,$45,$05,$00
+tx_fam_0: !byte $87,$18,$db,$6a,$12,$42,$93,$00
+tx_fam_1: !byte $7e,$db,$6a,$12,$42,$93,$00
+tx_fam_2: !byte $48,$0e,$09,$16,$4a,$13,$45,$19,$00
+tx_fam_3: !byte $13,$c8,$0d,$6f,$96,$57,$93,$00
+tx_fam_4: !byte $56,$73,$52,$64,$41,$05,$a0,$00
+tx_fam_5: !byte $7e,$db,$13,$56,$0f,$89,$20,$10,$0c,$5d,$00
+tx_fam_6: !byte $10,$45,$59,$14,$13,$27,$20,$c4,$59,$69,$00
+tx_fam_7: !byte $07,$12,$f1,$10,$45,$59,$7d,$16,$09,$13,$54,$00
+tx_fam_8: !byte $9b,$77,$82,$90,$00
+tx_fam_9: !byte $7e,$db,$06,$0f,$0f,$14,$cd,$6b,$64,$14,$56,$00
+tx_fam_10: !byte $7e,$db,$13,$03,$09,$59,$03,$40,$7b,$09,$12,$00
+tx_fam_11: !byte $04,$47,$0e,$6f,$97,$99,$06,$73,$59,$04,$13,$00
+tx_fam_12: !byte $1a,$0f,$50,$14,$73,$10,$00
+tx_fam_13: !byte $d7,$04,$59,$20,$93,$00
+tx_fam_14: !byte $70,$0d,$10,$c0,$17,$05,$05,$0b,$59,$04,$00
+tx_fam_15: !byte $a8,$16,$09,$40,$0e,$09,$07,$08,$14,$00
+tx_famline_0: !byte $22,$0a,$15,$c6,$15,$41,$14,$44,$09,$07,$08,$ee,$eb,$70,$e5,$79,$22,$00
+tx_famline_1: !byte $22,$97,$6b,$7f,$b5,$40,$74,$0d,$63,$10,$45,$14,$19,$3f,$22,$00
+tx_famline_2: !byte $22,$8a,$02,$ea,$b1,$14,$17,$50,$60,$05,$09,$07,$08,$14,$98,$00
+tx_famline_3: !byte $22,$46,$80,$0b,$40,$08,$4b,$5e,$5b,$01,$6b,$42,$51,$40,$ad,$15,$79,$22,$00
+tx_famline_4: !byte $22,$10,$08,$dd,$41,$65,$13,$d4,$4a,$c0,$09,$12,$44,$41,$7a,$06,$98,$00
+tx_famline_5: !byte $22,$7f,$10,$7c,$88,$5e,$49,$5c,$27,$49,$66,$5f,$98,$00
+tx_famline_6: !byte $22,$46,$83,$01,$56,$6f,$fb,$58,$99,$ad,$15,$79,$22,$00
+tx_famline_7: !byte $22,$42,$05,$63,$04,$73,$da,$06,$4b,$78,$08,$4b,$12,$41,$b1,$42,$09,$79,$22,$00
+tx_famline_8: !byte $22,$03,$a2,$7f,$52,$5d,$20,$96,$0d,$40,$97,$99,$5f,$3f,$22,$00
+tx_famline_9: !byte $22,$09,$27,$0d,$20,$c9,$ba,$86,$20,$42,$77,$68,$5f,$21,$22,$00
+tx_famline_10: !byte $22,$0d,$63,$16,$89,$03,$48,$50,$72,$a6,$41,$a2,$a5,$82,$52,$48,$14,$98,$00
+tx_famline_11: !byte $22,$42,$05,$63,$61,$05,$aa,$a5,$0b,$c0,$d2,$4a,$40,$7f,$45,$05,$98,$00
+tx_famline_12: !byte $22,$9b,$fb,$46,$10,$59,$07,$15,$47,$c7,$13,$8b,$93,$3f,$22,$00
+tx_famline_13: !byte $22,$46,$08,$a6,$07,$40,$17,$44,$27,$43,$03,$15,$43,$54,$5e,$0c,$06,$98,$00
+tx_famline_14: !byte $22,$14,$59,$14,$5b,$52,$45,$bb,$eb,$97,$b0,$55,$91,$13,$3f,$22,$00
+tx_famline_15: !byte $22,$9f,$10,$03,$4e,$0e,$db,$51,$b6,$19,$55,$b5,$69,$3f,$22,$00
+tx_work_0: !byte $0f,$16,$4a,$68,$0d,$40,$7a,$06,$4a,$00
+tx_work_1: !byte $17,$05,$05,$0b,$59,$49,$71,$b6,$0c,$9a,$00
+tx_work_2: !byte $13,$4a,$16,$6f,$88,$ce,$68,$44,$00
+tx_work_3: !byte $c2,$04,$6c,$13,$01,$d9,$12,$93,$00
+tx_workline_0: !byte $22,$52,$5d,$20,$80,$14,$40,$01,$6b,$17,$05,$05,$0b,$3f,$20,$2b,$be,$30,$98,$00
+tx_workline_1: !byte $22,$46,$51,$4f,$a5,$40,$67,$e8,$41,$8d,$93,$55,$02,$40,$08,$4a,$05,$98,$00
+tx_workline_2: !byte $22,$0e,$09,$07,$08,$43,$67,$09,$06,$43,$42,$15,$12,$13,$93,$3f,$20,$2b,$be,$30,$98,$00
+tx_workline_3: !byte $22,$46,$c2,$04,$54,$4e,$41,$b5,$40,$13,$01,$d9,$12,$93,$98,$00
+tx_news1_0: !byte $47,$06,$0c,$15,$59,$03,$6f,$22,$ab,$7c,$56,$b6,$22,$20,$8b,$58,$18,$05,$13,$00
+tx_news1_1: !byte $13,$70,$0c,$10,$6f,$58,$7d,$03,$4e,$0e,$6f,$46,$82,$04,$00
+tx_news1_2: !byte $01,$09,$20,$df,$41,$06,$a7,$0f,$49,$9c,$18,$3a,$00
+tx_news1_3: !byte $13,$15,$02,$13,$03,$73,$10,$68,$62,$76,$15,$80,$14,$4e,$00
+tx_news1_4: !byte $4c,$f9,$95,$2d,$b5,$10,$01,$68,$02,$ea,$e2,$00
+tx_news1_5: !byte $08,$05,$01,$14,$17,$01,$a0,$53,$c4,$4a,$19,$44,$40,$09,$13,$00
+tx_news1_6: !byte $46,$a7,$70,$0c,$20,$e1,$03,$0c,$15,$02,$00
+tx_news1_7: !byte $22,$9e,$14,$73,$04,$07,$40,$96,$45,$fe,$22,$20,$04,$c8,$10,$13,$00
+tx_news1_8: !byte $4c,$0d,$15,$5e,$c8,$20,$0f,$10,$59,$41,$4c,$b5,$a8,$04,$4e,$05,$00
+tx_news1_9: !byte $e1,$5c,$d9,$02,$6f,$f8,$0c,$45,$05,$13,$00
+tx_news1_10: !byte $8a,$6e,$51,$06,$8b,$49,$45,$73,$a0,$79,$00
+tx_news1_11: !byte $03,$12,$19,$10,$74,$02,$7c,$41,$04,$09,$13,$66,$16,$4a,$00
+tx_news1_12: !byte $56,$09,$aa,$7b,$02,$20,$12,$c8,$4b,$12,$53,$22,$f9,$d4,$00
+tx_news1_13: !byte $8d,$54,$84,$67,$e8,$10,$c0,$66,$52,$13,$00
+tx_news1_14: !byte $4c,$03,$80,$13,$82,$03,$20,$07,$01,$0d,$40,$07,$05,$7d,$01,$00
+tx_news1_15: !byte $22,$06,$10,$07,$4c,$77,$56,$05,$01,$14,$69,$22,$20,$42,$51,$b6,$00
+tx_news1_16: !byte $46,$9e,$20,$72,$a6,$41,$f9,$14,$19,$51,$79,$00
+tx_news1_17: !byte $4c,$71,$0d,$50,$10,$45,$14,$63,$09,$13,$00
+tx_news1_18: !byte $e3,$9d,$43,$c9,$46,$cb,$14,$00
+tx_news1_19: !byte $01,$88,$07,$4c,$06,$48,$41,$4b,$14,$2d,$6a,$49,$95,$00
+tx_news1_20: !byte $4c,$6a,$07,$20,$e1,$64,$07,$01,$1a,$9a,$00
+tx_news1_21: !byte $17,$01,$67,$c0,$bf,$47,$40,$02,$51,$01,$0b,$79,$00
+tx_news1_22: !byte $22,$5e,$87,$04,$22,$20,$cf,$41,$62,$9c,$18,$00
+tx_news1_23: !byte $b2,$19,$b4,$90,$20,$51,$10,$01,$09,$78,$0b,$54,$41,$5e,$5a,$00
+tx_news2_0: !byte $4c,$04,$01,$8a,$5e,$ed,$40,$57,$a0,$2e,$00
+tx_news2_1: !byte $cc,$55,$36,$35,$38,$31,$41,$16,$48,$09,$67,$20,$47,$00
+tx_news2_2: !byte $22,$0d,$47,$14,$22,$20,$95,$41,$42,$60,$72,$16,$4a,$00
+tx_news2_3: !byte $80,$8b,$56,$05,$13,$53,$22,$8c,$56,$e7,$04,$96,$0f,$04,$2c,$00
+tx_news2_4: !byte $67,$e8,$41,$74,$d0,$10,$10,$63,$94,$19,$4a,$13,$00
+tx_news2_5: !byte $ab,$7c,$02,$12,$54,$c0,$62,$42,$05,$00
+tx_news2_6: !byte $48,$0e,$4b,$0e,$d5,$41,$4c,$13,$15,$12,$10,$73,$5e,$00
+tx_news2_7: !byte $32,$bd,$30,$20,$9e,$7d,$62,$9c,$18,$00
+tx_news2_8: !byte $17,$69,$55,$16,$09,$13,$54,$4e,$41,$11,$15,$05,$15,$05,$00
+tx_news2_9: !byte $b2,$19,$b4,$90,$41,$22,$46,$f9,$16,$47,$19,$0c,$22,$2e,$00
+tx_news2_10: !byte $e0,$13,$5d,$13,$53,$22,$08,$86,$06,$20,$ad,$6c,$09,$13,$00
+tx_news2_11: !byte $58,$18,$05,$49,$cf,$c7,$10,$73,$d5,$13,$00
+tx_news2_12: !byte $52,$0f,$90,$22,$20,$82,$04,$41,$d9,$12,$a9,$f2,$8f,$00
+tx_news2_13: !byte $14,$73,$10,$4f,$55,$6d,$58,$04,$63,$bc,$14,$13,$00
+tx_news2_14: !byte $a7,$16,$c0,$51,$2d,$51,$4f,$01,$5e,$2e,$00
+tx_news2_15: !byte $08,$54,$41,$34,$bd,$30,$20,$51,$10,$57,$05,$79,$00
+tx_news2_16: !byte $00
+tx_news2_17: !byte $48,$0e,$4b,$0e,$03,$a6,$55,$c4,$4a,$19,$44,$40,$bc,$14,$13,$00
+tx_news2_18: !byte $8f,$17,$a9,$a8,$a0,$41,$74,$13,$01,$d9,$12,$93,$2e,$00
+tx_news2_19: !byte $06,$48,$41,$b1,$46,$b0,$12,$c6,$68,$5f,$2e,$00
+tx_news2_20: !byte $12,$8b,$41,$4c,$9e,$14,$73,$04,$07,$40,$13,$d1,$03,$09,$86,$2e,$00
+tx_news2_21: !byte $87,$18,$53,$22,$42,$60,$66,$5f,$41,$b0,$12,$52,$98,$00
+tx_news2_22: !byte $d9,$12,$a9,$f2,$74,$02,$40,$67,$12,$47,$0b,$2d,$00
+tx_news2_23: !byte $4b,$ee,$02,$7c,$0b,$59,$20,$b4,$90,$41,$45,$05,$00
+tx_news3_0: !byte $14,$17,$50,$88,$0c,$57,$62,$16,$09,$05,$17,$4a,$79,$00
+tx_news3_1: !byte $0d,$47,$15,$83,$79,$00
+tx_news3_2: !byte $c5,$09,$52,$a6,$2e,$00
+tx_news3_3: !byte $34,$2e,$39,$39,$20,$4c,$8d,$42,$22,$2e,$00
+tx_news3_4: !byte $a1,$0c,$04,$97,$71,$2e,$00
+tx_news3_5: !byte $02,$86,$b8,$19,$2e,$00
+tx_news3_6: !byte $13,$17,$01,$aa,$5f,$05,$14,$2e,$00
+tx_news3_7: !byte $60,$44,$d5,$2e,$00
+tx_news3_8: !byte $45,$4b,$0e,$49,$46,$02,$a7,$90,$2e,$00
+tx_news3_9 = tx_news2_16
+tx_news3_10: !byte $0d,$9a,$98,$00
+tx_news3_11: !byte $07,$50,$82,$5a,$19,$2e,$00
+tx_news3_12: !byte $02,$40,$51,$80,$02,$b9,$4f,$04,$2e,$00
+tx_news3_13: !byte $4c,$31,$30,$38,$34,$41,$02,$63,$9f,$52,$2e,$00
+tx_news3_14: !byte $46,$4e,$09,$07,$47,$86,$41,$f4,$8f,$0f,$2e,$00
+tx_news3_15: !byte $a8,$fe,$a9,$0b,$6c,$13,$87,$41,$04,$e8,$2e,$00
+tx_news3_16 = tx_news2_16
+tx_news3_17: !byte $51,$86,$20,$04,$73,$a0,$41,$a4,$01,$47,$2e,$00
+tx_news3_18 = tx_news2_16
+tx_news3_19: !byte $46,$06,$4e,$c8,$41,$94,$12,$0e,$2e,$00
+tx_news3_20 = tx_news2_16
+tx_news3_21 = tx_news2_16
+tx_news3_22: !byte $17,$81,$10,$d1,$49,$60,$96,$5f,$2e,$00
+tx_news3_23: !byte $a1,$99,$4f,$13,$79,$00
+tx_newstag_0: !byte $04,$73,$a0,$ef,$1e,$00
+tx_newstag_1: !byte $56,$e8,$ef,$1e,$00
+tx_newstag_2: !byte $df,$41,$18,$32,$00
+tx_newstag_3: !byte $95,$ef,$00
+tx_newstag_4: !byte $a8,$fe,$a9,$1e,$00
+tx_newstag_5: !byte $95,$41,$16,$00
+tx_newstag_6: !byte $cc,$21,$00
+tx_newstag_7: !byte $9e,$7d,$16,$16,$00
+tx_newstag_8 = tx_newstag_3
+tx_newstag_9: !byte $b2,$19,$ef,$1e,$00
+tx_newstag_10: !byte $2b,$31,$bd,$00
+tx_newstag_11: !byte $cf,$ef,$1e,$00
+tx_newstag_12 = tx_newstag_2
+tx_newstag_13: !byte $8d,$54,$4e,$41,$16,$16,$00
+tx_newstag_14: !byte $cf,$ef,$00
+tx_newstag_15: !byte $a8,$fe,$a9,$16,$00
+tx_newstag_16: !byte $2d,$31,$38,$30,$00
+tx_newstag_17: !byte $04,$73,$a0,$ef,$00
+tx_newstag_18 = tx_newstag_6
+tx_newstag_19 = tx_newstag_3
+tx_newstag_20: !byte $9e,$7d,$1e,$00
+tx_newstag_21: !byte $2d,$32,$35,$30,$00
+tx_newstag_22 = tx_newstag_2
+tx_newstag_23: !byte $b2,$19,$41,$16,$00
+tx_expo_0: !byte $13,$10,$12,$c0,$e1,$c5,$9f,$00
+tx_expo_1: !byte $13,$c8,$0d,$6f,$9e,$43,$7b,$09,$12,$00
+tx_expo_2: !byte $c2,$14,$c8,$a9,$cf,$41,$67,$0f,$17,$00
+tx_stall_0: !byte $07,$12,$f1,$10,$4c,$0b,$45,$0c,$00
+tx_stall_1: !byte $46,$58,$6e,$80,$04,$19,$00
+tx_stall_2: !byte $e1,$12,$15,$04,$09,$00
+tx_stall_3: !byte $70,$02,$ea,$56,$45,$57,$05,$00
+tx_stallblurb_0: !byte $89,$49,$b5,$ec,$14,$4a,$13,$00
+tx_stallblurb_1: !byte $0d,$19,$52,$4a,$63,$58,$18,$05,$13,$00
+tx_stallblurb_2: !byte $71,$86,$4a,$5b,$10,$73,$d5,$19,$00
+tx_stallblurb_3: !byte $10,$45,$7d,$65,$9e,$14,$13,$00
+tx_job_0: !byte $03,$4f,$a2,$26,$20,$83,$52,$00
+tx_job_1: !byte $51,$70,$aa,$58,$45,$04,$00
+tx_job_2: !byte $ab,$7c,$02,$12,$54,$05,$00
+tx_job_3: !byte $13,$17,$01,$aa,$56,$e8,$13,$00
+tx_bidder_0: !byte $ab,$7c,$2d,$51,$07,$07,$09,$05,$00
+tx_bidder_1: !byte $13,$70,$0c,$10,$12,$2d,$39,$bd,$30,$00
+tx_bidder_2: !byte $01,$88,$07,$01,$2d,$48,$0e,$09,$05,$00
+tx_bidderblurb_0: !byte $f5,$4f,$03,$14,$4e,$5b,$9e,$05,$06,$15,$0c,$00
+tx_bidderblurb_1: !byte $58,$14,$5b,$13,$0e,$09,$d1,$41,$80,$83,$00
+tx_bidderblurb_2: !byte $f5,$4f,$03,$14,$4e,$5b,$01,$6b,$47,$00
+tx_len_0: !byte $67,$4e,$14,$00
+tx_len_1: !byte $0e,$4e,$64,$0c,$00
+tx_len_2: !byte $0c,$44,$07,$00
+tx_month_0: !byte $0a,$48,$00
+tx_month_1: !byte $06,$05,$02,$00
+tx_month_2: !byte $8e,$00
+tx_month_3: !byte $01,$10,$12,$00
+tx_month_4: !byte $0d,$5d,$00
+tx_month_5: !byte $0a,$8b,$00
+tx_month_6: !byte $0a,$15,$0c,$00
+tx_month_7: !byte $c2,$07,$00
+tx_month_8: !byte $5e,$10,$00
+tx_month_9: !byte $0f,$03,$14,$00
+tx_month_10: !byte $6d,$16,$00
+tx_month_11: !byte $f8,$00
+tx_day_0: !byte $8d,$00
+tx_day_1: !byte $d9,$05,$00
+tx_day_2: !byte $17,$a6,$00
+tx_day_3: !byte $42,$15,$00
+tx_day_4: !byte $06,$73,$00
+tx_day_5: !byte $13,$01,$14,$00
+tx_day_6: !byte $13,$8b,$00
+txt_unknown: !byte $3f,$3f,$3f,$00
+txt_ok: !byte $0f,$e9,$00
+txt_miss: !byte $2d,$d3,$00
+txt_yes: !byte $91,$13,$00
+txt_no: !byte $6d,$00
+txt_back: !byte $cd,$90,$00
+txt_continue: !byte $b8,$14,$47,$15,$05,$00
+txt_nothing: !byte $6d,$42,$c0,$08,$4a,$05,$2e,$00
+txt_of3: !byte $20,$ad,$33,$00
+txt_arrow: !byte $20,$2d,$3e,$20,$00
+txt_mark: !byte $1b,$18,$1d,$00
+txt_have: !byte $1b,$18,$1d,$20,$00
+txt_havenot: !byte $1b,$20,$1d,$20,$00
+txt_fake: !byte $df,$21,$00
+txt_boxed: !byte $58,$18,$a6,$00
+txt_boxed2: !byte $4d,$58,$18,$a6,$00
+txt_bargain: !byte $20,$28,$21,$29,$00
+txt_2027: !byte $dc,$32,$37,$00
+txt_space: !byte $13,$10,$01,$03,$40,$00
+txt_rep: !byte $4d,$51,$aa,$00
+txt_grails: !byte $ce,$e7,$41,$00
+txt_hot: !byte $96,$43,$00
+txt_cold: !byte $f5,$49,$00
+txt_paid: !byte $7f,$10,$01,$09,$49,$00
+txt_cash_space: !byte $13,$10,$01,$03,$40,$c9,$46,$fd,$40,$00
+txt_famlately: !byte $7b,$88,$0c,$63,$80,$83,$0c,$19,$3a,$4d,$00
+txt_consent: !byte $b8,$13,$59,$43,$b1,$6a,$07,$20,$94,$19,$13,$53,$00
+txt_rumour: !byte $20,$d3,$12,$c8,$4b,$12,$21,$00
+txt_closed: !byte $f7,$08,$4a,$40,$8f,$93,$00
+txt_bought: !byte $13,$d4,$00
+txt_final: !byte $20,$06,$47,$86,$00
+txt_insult: !byte $20,$6d,$21,$00
+txt_cant: !byte $f7,$9f,$13,$82,$02,$ea,$6d,$17,$2e,$00
+txt_cant_bid: !byte $6d,$53,$70,$67,$5b,$7c,$0f,$0d,$5b,$84,$e0,$13,$de,$eb,$3e,$33,$bd,$2e,$00
+txt_cant_job: !byte $6d,$53,$46,$c1,$20,$77,$94,$13,$63,$84,$eb,$70,$67,$2e,$00
+txt_cant_ext: !byte $6d,$53,$24,$32,$35,$30,$5b,$65,$e0,$d0,$41,$74,$a4,$51,$05,$2e,$00
+txt_cant_expo: !byte $6d,$53,$24,$38,$30,$20,$65,$60,$4f,$a5,$43,$44,$40,$a3,$2e,$00
+txt_loc_bench: !byte $c1,$00
+txt_loc_listed: !byte $9c,$18,$00
+txt_loc_expo: !byte $c5,$9f,$00
+txt_ev_none = tx_news2_16
+txt_ev_month: !byte $8d,$99,$59,$04,$00
+txt_ev_market: !byte $e3,$cc,$00
+txt_ev_expo = tx_news2_16
+txt_ev_auc: !byte $c2,$c3,$44,$53,$00
+txt_ev_sale: !byte $5e,$5a,$69,$53,$00
+txt_ev_bench: !byte $c1,$53,$00
+txt_ev_end: !byte $f9,$ae,$db,$05,$a0,$00
+txt_t_none = tx_news2_16
+txt_t_month: !byte $59,$49,$7a,$00
+txt_t_force: !byte $c9,$71,$02,$14,$53,$f4,$60,$36,$30,$25,$00
+txt_t_rumour: !byte $46,$06,$4e,$c8,$41,$f0,$94,$1a,$1a,$69,$00
+txt_t_clash: !byte $14,$17,$50,$10,$80,$d5,$41,$60,$44,$d5,$00
+txt_t_market = txt_ev_market
+txt_t_stall = tx_news2_16
+txt_t_haggle: !byte $08,$a4,$07,$0c,$c0,$97,$42,$00
+txt_t_box = tx_stall_1
+txt_t_exres: !byte $c5,$10,$50,$93,$00
+txt_t_auction: !byte $fa,$d3,$c2,$c3,$62,$03,$a7,$13,$69,$00
+txt_t_sale: !byte $fa,$d3,$8c,$13,$87,$00
+txt_t_bench: !byte $a1,$0b,$c1,$00
+txt_t_trade: !byte $10,$08,$44,$40,$d3,$14,$81,$04,$40,$7a,$06,$4a,$00
+txt_t_family: !byte $7b,$88,$0c,$19,$00
+txt_t_work: !byte $a1,$0b,$00
+txt_t_end: !byte $33,$31,$20,$f8,$76,$02,$6f,$dc,$32,$37,$00
+txt_t_bidbox: !byte $fa,$d3,$c2,$c3,$44,$13,$00
+txt_t_bid: !byte $fa,$d3,$8c,$85,$00
+txt_t_sell: !byte $fa,$d3,$f4,$a2,$a3,$00
+txt_t_solder: !byte $13,$d4,$6f,$6c,$5c,$12,$5e,$0c,$06,$00
+txt_t_shelf: !byte $67,$b9,$06,$20,$26,$20,$fd,$05,$00
+txt_t_phone: !byte $10,$08,$dd,$00
+txt_t_expo: !byte $e1,$c5,$10,$50,$d3,$8c,$ac,$42,$00
+txt_t_car: !byte $9e,$20,$d3,$e3,$cc,$13,$00
+txt_t_cal: !byte $70,$4f,$0e,$04,$45,$00
+txt_t_year: !byte $31,$20,$0a,$48,$15,$45,$63,$dc,$32,$37,$00
+txt_t_records: !byte $d0,$6b,$ad,$51,$03,$4e,$04,$13,$00
+txt_t_story: !byte $52,$4e,$19,$00
+txt_t_credits: !byte $03,$51,$04,$54,$13,$00
+txt_hot0: !byte $9f,$52,$4a,$53,$46,$fc,$e1,$c5,$9f,$00
+txt_hot1: !byte $70,$4f,$0e,$04,$45,$53,$fc,$c4,$59,$14,$00
+txt_hot2: !byte $67,$b9,$06,$20,$26,$20,$ce,$e7,$13,$00
+txt_hot3: !byte $10,$08,$dd,$53,$14,$81,$71,$13,$00
+txt_hot4: !byte $10,$03,$53,$fa,$c2,$c3,$44,$13,$00
+txt_hot5 = txt_t_bench
+txt_hot6: !byte $9e,$53,$e3,$cc,$13,$00
+txt_hub_help: !byte $b2,$19,$b4,$90,$53,$a8,$da,$20,$b0,$51,$53,$0f,$10,$59,$4d,$0e,$53,$cb,$14,$00
+txt_m_allow: !byte $08,$4b,$5e,$08,$89,$49,$4f,$06,$8f,$16,$4a,$00
+txt_m_in: !byte $8d,$05,$63,$47,$00
+txt_m_out: !byte $8d,$05,$63,$4b,$14,$00
+txt_m_cash: !byte $70,$67,$00
+txt_m_coll: !byte $f5,$4f,$c3,$62,$28,$05,$b4,$64,$83,$29,$20,$00
+txt_m_debt: !byte $7f,$f0,$c9,$71,$02,$14,$2e,$00
+txt_m_debt2: !byte $13,$0f,$5f,$42,$c0,$d0,$41,$74,$ba,$5b,$60,$36,$30,$25,$2e,$00
+txt_m_sell: !byte $56,$0f,$0f,$13,$40,$d2,$60,$74,$5e,$5a,$00
+txt_wire: !byte $3e,$3e,$3e,$20,$e1,$97,$12,$40,$3c,$3c,$3c,$00
+txt_rum1: !byte $4c,$ce,$e7,$20,$0a,$15,$c6,$17,$59,$43,$15,$aa,$62,$9c,$18,$3a,$00
+txt_rum2: !byte $4c,$f5,$4f,$03,$14,$4e,$db,$58,$43,$97,$6b,$56,$a5,$40,$54,$2e,$00
+txt_rum3: !byte $b0,$da,$93,$c7,$6c,$52,$45,$7d,$60,$00
+txt_clash: !byte $21,$20,$03,$80,$67,$20,$21,$00
+txt_cl_two: !byte $14,$17,$50,$42,$69,$41,$ca,$13,$01,$0d,$40,$93,$3a,$00
+txt_cl_a: !byte $1b,$01,$1d,$20,$00
+txt_cl_b: !byte $1b,$02,$1d,$20,$00
+txt_cl_goa: !byte $07,$50,$74,$1b,$01,$1d,$00
+txt_cl_gob: !byte $07,$50,$74,$1b,$02,$1d,$00
+txt_cl_dawn: !byte $46,$9d,$43,$60,$04,$01,$17,$0e,$5b,$42,$59,$20,$7b,$88,$0c,$19,$00
+txt_cl_dawn2: !byte $28,$06,$05,$17,$6f,$52,$01,$5a,$bb,$7f,$0d,$5d,$20,$02,$40,$80,$83,$29,$00
+txt_cl_market: !byte $52,$01,$5a,$bb,$06,$47,$04,$bb,$08,$a4,$07,$0c,$f6,$00
+txt_cl_expo: !byte $8c,$ac,$99,$77,$ac,$61,$04,$2e,$00
+txt_mk_dawn: !byte $60,$04,$01,$17,$0e,$53,$44,$0c,$63,$14,$17,$50,$52,$01,$5a,$41,$f0,$15,$10,$2e,$00
+txt_mk_late: !byte $65,$80,$14,$4a,$2e,$2e,$55,$7f,$17,$4a,$40,$80,$14,$40,$60,$96,$5f,$2e,$00
+txt_mk_ontime: !byte $65,$7f,$64,$04,$40,$6c,$96,$0d,$40,$c9,$68,$5f,$2e,$00
+txt_mk_stalls: !byte $52,$01,$5a,$13,$00
+txt_mk_stand: !byte $8c,$52,$f1,$53,$00
+txt_mk_nostand: !byte $f7,$ac,$61,$04,$00
+txt_mk_sold: !byte $20,$13,$89,$49,$b1,$00
+txt_mk_back: !byte $20,$70,$0d,$40,$cd,$90,$53,$df,$c7,$51,$06,$8b,$71,$04,$2e,$00
+txt_mk_leave: !byte $4f,$01,$da,$46,$cc,$00
+txt_st_head: !byte $a3,$75,$75,$75,$20,$b8,$49,$f3,$a5,$0b,$13,$00
+txt_box_junk: !byte $46,$58,$18,$53,$70,$e5,$c7,$44,$0c,$63,$70,$e5,$79,$00
+txt_box_find: !byte $46,$58,$18,$53,$00
+txt_box1: !byte $0d,$19,$52,$4a,$63,$58,$18,$05,$bb,$24,$be,$20,$05,$01,$56,$2e,$00
+txt_box2: !byte $a8,$52,$0c,$63,$70,$e5,$c7,$13,$0f,$5f,$68,$5f,$79,$2e,$2e,$00
+txt_box3: !byte $8b,$0b,$6d,$17,$a9,$b8,$04,$54,$09,$44,$5b,$8b,$83,$52,$a6,$2e,$00
+txt_box_buy: !byte $94,$63,$4c,$58,$6e,$28,$24,$be,$29,$00
+txt_hg_item: !byte $a3,$75,$20,$00
+txt_hg_cond: !byte $b8,$49,$75,$00
+txt_hg_asks: !byte $a5,$0b,$41,$75,$00
+txt_hg_est: !byte $05,$b4,$64,$14,$40,$00
+txt_hg_round: !byte $12,$4b,$0e,$49,$00
+txt_hg_deal: !byte $71,$86,$21,$20,$6c,$77,$5c,$12,$79,$00
+txt_hg_final: !byte $06,$47,$86,$20,$10,$73,$d5,$55,$8a,$0b,$40,$6c,$84,$4f,$01,$da,$54,$2e,$00
+txt_hg_insult: !byte $47,$13,$15,$0c,$83,$04,$55,$08,$40,$97,$6b,$f7,$f4,$74,$5c,$2e,$00
+txt_hg_down: !byte $08,$40,$42,$47,$0b,$79,$2e,$55,$65,$66,$5f,$41,$04,$0f,$17,$a9,$4c,$02,$54,$2e,$00
+txt_hg_cant: !byte $6d,$53,$70,$67,$5b,$7c,$0f,$0d,$5b,$84,$e0,$13,$de,$6d,$2e,$00
+txt_hg_offer: !byte $7a,$06,$6f,$00
+txt_hg_pay: !byte $10,$5d,$20,$d2,$60,$08,$40,$a5,$0b,$13,$00
+txt_hg_walk: !byte $17,$86,$e9,$01,$17,$5d,$00
+txt_ex_tickets: !byte $68,$03,$61,$7d,$65,$68,$10,$41,$20,$00
+txt_ex_rep: !byte $51,$ec,$8a,$68,$44,$75,$75,$00
+txt_ex_lili: !byte $9b,$12,$a2,$46,$8a,$e5,$55,$2b,$32,$35,$25,$2e,$00
+txt_ex_back: !byte $8c,$a3,$41,$f0,$cd,$90,$20,$ca,$67,$b9,$06,$2e,$00
+txt_au_won: !byte $7f,$17,$44,$21,$00
+txt_au_price: !byte $10,$73,$03,$40,$00
+txt_au_fee: !byte $20,$2b,$20,$35,$25,$20,$06,$05,$05,$00
+txt_au_fee2: !byte $20,$01,$06,$14,$6f,$46,$35,$25,$20,$06,$05,$05,$00
+txt_au_cur: !byte $03,$15,$12,$51,$0e,$43,$6a,$49,$00
+txt_au_by: !byte $20,$02,$63,$00
+txt_au_max: !byte $8c,$64,$18,$75,$00
+txt_au_last: !byte $80,$c6,$0d,$47,$15,$83,$55,$46,$58,$43,$77,$b4,$6b,$08,$4a,$05,$2e,$00
+txt_au_raise: !byte $81,$09,$13,$40,$74,$00
+txt_au_letgo: !byte $4f,$43,$6c,$ba,$00
+txt_au_feenote: !byte $46,$17,$47,$0e,$6f,$10,$de,$35,$25,$20,$62,$8f,$10,$2e,$00
+txt_au_lost: !byte $4b,$14,$85,$55,$13,$0f,$5f,$58,$04,$63,$bc,$83,$49,$6c,$0d,$4e,$05,$2e,$00
+txt_au_fail: !byte $7f,$17,$44,$5b,$94,$43,$03,$4b,$0c,$49,$f7,$10,$5d,$2e,$00
+txt_au_fail2: !byte $46,$5e,$5a,$6f,$4f,$06,$43,$4c,$cd,$49,$81,$14,$f6,$00
+txt_sa_unsold: !byte $e4,$c6,$7a,$06,$6f,$8b,$04,$6f,$8c,$51,$13,$4a,$a0,$53,$00
+txt_sa_back: !byte $6c,$77,$cd,$90,$20,$62,$8c,$67,$b9,$06,$2e,$00
+txt_sa_sold: !byte $13,$89,$49,$b1,$00
+txt_sa_refund: !byte $46,$94,$19,$6f,$06,$4b,$0e,$49,$f2,$6c,$77,$df,$2e,$00
+txt_sa_refund2: !byte $8d,$05,$63,$cd,$90,$5b,$65,$4c,$cd,$49,$81,$14,$f6,$00
+txt_br_worse: !byte $4b,$56,$55,$6c,$ba,$43,$a1,$5e,$2e,$00
+txt_br_same: !byte $eb,$56,$48,$07,$05,$2e,$00
+txt_br_now: !byte $a1,$99,$6d,$b3,$01,$02,$f2,$00
+txt_br_fake: !byte $65,$ca,$c1,$20,$7f,$5e,$40,$54,$3a,$00
+txt_br_fake2: !byte $4c,$df,$55,$4c,$ba,$0f,$49,$dd,$5b,$94,$43,$4c,$df,$2e,$00
+txt_bn_on: !byte $ca,$c1,$53,$00
+txt_bn_ready: !byte $51,$b6,$63,$62,$00
+txt_bn_pick: !byte $d2,$60,$ba,$05,$41,$ca,$c1,$3f,$00
+txt_bn_item = txt_bn_on
+txt_job_head: !byte $b2,$02,$75,$75,$75,$4d,$66,$c6,$20,$93,$41,$20,$6d,$83,$00
+txt_bn_solder: !byte $51,$70,$10,$53,$13,$d4,$6f,$6c,$5c,$12,$5e,$0c,$06,$20,$28,$24,$38,$29,$00
+txt_bn_note1: !byte $03,$4f,$a2,$26,$20,$83,$c6,$83,$5a,$41,$46,$b8,$04,$54,$09,$44,$00
+txt_bn_note2: !byte $65,$13,$9f,$7d,$df,$c7,$ab,$7c,$02,$12,$54,$40,$a1,$0b,$13,$00
+txt_bn_note3: !byte $e4,$c6,$c9,$46,$13,$c8,$0d,$6f,$13,$8b,$2e,$00
+txt_so1: !byte $42,$51,$40,$b2,$47,$14,$c7,$b0,$12,$40,$d2,$59,$20,$46,$09,$12,$44,$00
+txt_so2: !byte $77,$ca,$10,$b6,$55,$88,$13,$41,$65,$6c,$07,$05,$14,$13,$00
+txt_so3: !byte $a1,$5e,$3b,$20,$42,$51,$40,$08,$54,$41,$65,$6c,$67,$9a,$79,$00
+txt_so_joint: !byte $b2,$47,$43,$00
+txt_so_hits: !byte $f3,$08,$54,$41,$00
+txt_so_done: !byte $04,$dd,$55,$08,$54,$13,$53,$00
+txt_bb_head: !byte $4d,$a3,$75,$75,$75,$20,$b8,$49,$4d,$6a,$49,$20,$59,$04,$13,$00
+txt_bb_gone: !byte $2d,$d3,$03,$a7,$5e,$49,$2d,$2d,$00
+txt_bb_sell: !byte $f4,$a2,$a3,$00
+txt_bb_seller: !byte $85,$fe,$53,$00
+txt_bb_trend: !byte $14,$51,$0e,$49,$f3,$00
+txt_bb_untested: !byte $8b,$83,$52,$a6,$53,$46,$b8,$04,$54,$09,$62,$77,$4c,$07,$15,$05,$13,$79,$00
+txt_bb_cheap: !byte $28,$21,$29,$20,$13,$15,$13,$10,$e6,$09,$4b,$13,$0c,$63,$56,$05,$01,$10,$2e,$00
+txt_bb_start: !byte $52,$45,$7d,$60,$00
+txt_bb_ends: !byte $59,$04,$41,$75,$00
+txt_bb_max: !byte $8c,$64,$6e,$85,$00
+txt_bb_place: !byte $10,$80,$03,$40,$46,$85,$00
+txt_bb_note: !byte $4f,$06,$14,$2f,$73,$07,$08,$14,$53,$01,$0d,$4b,$0e,$ee,$0f,$16,$6f,$24,$33,$bd,$00
+txt_bb_note2: !byte $e0,$d0,$41,$74,$a4,$51,$05,$2e,$00
+txt_list_head: !byte $4d,$a3,$75,$75,$75,$4d,$b8,$49,$75,$f3,$05,$52,$2e,$00
+txt_sl_reserve: !byte $51,$13,$4a,$a0,$00
+txt_sl_list: !byte $57,$c6,$6c,$b1,$4c,$17,$05,$05,$0b,$00
+txt_sl_note: !byte $8b,$04,$6f,$46,$51,$13,$4a,$da,$6c,$66,$5f,$41,$cd,$90,$2e,$00
+txt_sl_note2: !byte $fa,$61,$05,$10,$41,$35,$25,$2e,$00
+txt_sh_grails: !byte $46,$ce,$e7,$41,$ad,$dc,$32,$37,$00
+txt_sh_browse: !byte $02,$7c,$17,$13,$40,$46,$f5,$4f,$c3,$44,$00
+txt_sh_extend: !byte $c5,$14,$59,$49,$46,$fd,$05,$53,$24,$32,$35,$30,$5b,$2b,$38,$20,$13,$10,$01,$d5,$00
+txt_shelf_head: !byte $4d,$a3,$75,$75,$75,$4d,$b8,$49,$20,$d2,$4a,$40,$20,$05,$52,$2e,$00
+txt_sh_sell: !byte $f4,$6c,$62,$9c,$18,$00
+txt_sh_bench: !byte $ec,$43,$6c,$ca,$c1,$00
+txt_sh_call: !byte $a5,$e9,$45,$4b,$0e,$49,$d2,$50,$fb,$54,$00
+txt_ph_contacts: !byte $b8,$8a,$03,$7d,$75,$4d,$fb,$75,$75,$20,$51,$10,$00
+txt_ph_rep: !byte $8c,$51,$ec,$8a,$68,$44,$53,$00
+txt_ph_call: !byte $70,$6b,$45,$4b,$0e,$49,$01,$02,$f2,$a2,$a3,$00
+txt_ph_which: !byte $d2,$09,$56,$20,$a3,$3f,$00
+txt_ph_callback: !byte $20,$97,$6b,$70,$6b,$7f,$cd,$90,$2e,$00
+txt_ph_nobody: !byte $6d,$58,$04,$63,$fb,$42,$60,$dd,$55,$91,$14,$2e,$00
+txt_tr_from: !byte $06,$7c,$0d,$4d,$00
+txt_tr_gives: !byte $07,$09,$a0,$41,$00
+txt_tr_yougive: !byte $fb,$00
+txt_tr_plus: !byte $65,$10,$de,$7f,$00
+txt_tr_youpay: !byte $7f,$10,$5d,$20,$00
+txt_tr_grail: !byte $4c,$ce,$e7,$20,$ad,$46,$ae,$21,$00
+txt_tr_better: !byte $06,$9a,$55,$4c,$e4,$ed,$6f,$71,$86,$2e,$00
+txt_tr_cant: !byte $7f,$03,$48,$f7,$8a,$0b,$40,$54,$53,$70,$67,$5b,$7c,$0f,$0d,$5b,$87,$18,$2e,$00
+txt_tr_accept: !byte $01,$03,$d5,$10,$14,$00
+txt_tr_counter: !byte $a5,$e9,$b1,$4c,$e4,$ed,$6f,$71,$86,$00
+txt_tr_decline: !byte $f8,$0c,$9a,$00
+txt_tr_hungup: !byte $42,$05,$63,$08,$8b,$07,$20,$15,$10,$2e,$00
+txt_fa_there: !byte $7f,$17,$4a,$40,$42,$4a,$05,$2e,$00
+txt_fa_spent: !byte $13,$10,$59,$43,$00
+txt_fr_cost: !byte $6c,$66,$52,$41,$00
+txt_fr_yes: !byte $91,$bb,$ad,$03,$4b,$12,$5e,$00
+txt_fr_no: !byte $f7,$42,$77,$68,$5f,$00
+txt_ot_note: !byte $2b,$24,$be,$30,$5b,$65,$46,$c4,$59,$69,$41,$f0,$07,$dd,$2e,$00
+txt_ot_yes: !byte $8a,$0b,$40,$46,$8d,$05,$19,$00
+txt_ot_no: !byte $07,$50,$96,$0d,$40,$c9,$68,$5f,$00
+txt_dl_done: !byte $4c,$13,$01,$d9,$12,$93,$20,$60,$46,$7a,$b0,$d5,$55,$04,$dd,$2e,$00
+txt_eo_none: !byte $eb,$0d,$4e,$40,$c5,$9f,$41,$42,$77,$ae,$2e,$00
+txt_eo_theme: !byte $42,$05,$5f,$53,$00
+txt_eo_fee: !byte $ac,$99,$24,$38,$30,$5b,$4c,$8a,$02,$ea,$b1,$82,$6e,$a3,$13,$00
+txt_eo_booked: !byte $ac,$61,$04,$55,$ca,$8a,$e5,$3a,$00
+txt_eo_table: !byte $ca,$8a,$e5,$3a,$00
+txt_eo_choose: !byte $56,$0f,$0f,$13,$40,$46,$a3,$13,$00
+txt_eo_book: !byte $ac,$e9,$46,$ac,$99,$28,$24,$38,$30,$29,$00
+txt_eo_note: !byte $4c,$95,$20,$2b,$20,$04,$73,$da,$2b,$20,$8d,$54,$84,$04,$81,$17,$41,$03,$7c,$17,$04,$13,$00
+txt_eo_pick: !byte $b0,$51,$53,$62,$2f,$20,$7a,$06,$20,$46,$8a,$02,$ea,$28,$82,$18,$29,$00
+txt_car_next: !byte $46,$fc,$e3,$cc,$13,$00
+txt_car_clash: !byte $4d,$03,$80,$67,$21,$00
+txt_car_stand = txt_mk_stand
+txt_car_booked: !byte $ac,$61,$04,$00
+txt_car_notbooked: !byte $f7,$ac,$61,$49,$28,$24,$be,$29,$00
+txt_car_marked: !byte $a3,$41,$b1,$13,$87,$53,$00
+txt_car_of4: !byte $20,$ad,$34,$00
+txt_car_choose: !byte $56,$0f,$0f,$13,$40,$a3,$41,$b1,$46,$52,$f1,$00
+txt_car_book: !byte $ac,$e9,$4c,$52,$65,$28,$24,$be,$29,$00
+txt_car_note: !byte $46,$52,$65,$5e,$5a,$41,$60,$46,$fc,$cc,$00
+txt_car_note2: !byte $7f,$07,$50,$8f,$55,$9b,$5e,$5a,$41,$e4,$ed,$4a,$2e,$00
+txt_car_pick: !byte $b0,$51,$53,$62,$2f,$20,$7a,$06,$20,$46,$52,$65,$28,$06,$4b,$12,$29,$00
+txt_cal_head: !byte $20,$a8,$f3,$d9,$f3,$17,$40,$4d,$42,$f3,$06,$12,$f3,$13,$4c,$4d,$13,$15,$00
+txt_cal_key: !byte $4c,$c2,$c3,$62,$0d,$20,$9d,$43,$06,$20,$7b,$88,$0c,$63,$0a,$20,$b2,$02,$00
+txt_cal_next: !byte $fc,$c4,$59,$14,$00
+txt_cal_month: !byte $fc,$8d,$42,$00
+txt_logo: !byte $41,$43,$09,$20,$0c,$20,$0c,$f3,$0c,$20,$50,$4c,$49,$09,$20,$a9,$07,$00
+txt_tagline: !byte $4c,$e1,$57,$06,$40,$c9,$dc,$32,$37,$00
+txt_ti_new: !byte $f9,$ae,$00
+txt_ti_records = txt_t_records
+txt_ti_story = txt_t_story
+txt_ti_credits = txt_t_credits
+txt_ti_length: !byte $ae,$20,$4f,$0e,$07,$42,$3a,$00
+txt_ti_copy: !byte $28,$03,$29,$20,$83,$4f,$14,$19,$10,$40,$cf,$13,$00
+txt_ti_loading: !byte $a7,$b6,$f6,$2e,$2e,$75,$4d,$00
+txt_ti_still: !byte $b4,$6b,$a7,$b6,$f6,$2e,$2e,$00
+txt_yc1: !byte $4c,$f9,$ae,$55,$4c,$96,$02,$02,$63,$42,$60,$66,$52,$41,$8d,$05,$19,$2e,$00
+txt_yc2: !byte $4c,$7b,$88,$0c,$63,$42,$60,$fb,$7f,$60,$96,$5f,$2e,$00
+txt_yc3: !byte $46,$ce,$e7,$41,$7f,$04,$51,$01,$0d,$20,$ad,$42,$77,$ae,$3a,$00
+txt_yc4: !byte $94,$19,$5b,$b0,$18,$5b,$14,$81,$04,$40,$65,$67,$0f,$b3,$89,$49,$e2,$13,$00
+txt_yc5: !byte $74,$06,$8b,$49,$46,$f5,$4f,$c3,$44,$2e,$00
+txt_yc6: !byte $94,$43,$e0,$65,$9b,$f0,$42,$4a,$40,$8f,$0f,$2e,$00
+txt_yc7: !byte $04,$44,$27,$43,$88,$13,$41,$d2,$60,$64,$ed,$4a,$79,$00
+txt_yc_go: !byte $47,$74,$46,$fd,$05,$00
+txt_es_over: !byte $46,$ae,$20,$77,$0f,$16,$4a,$55,$b4,$6b,$a7,$b6,$f6,$2e,$2e,$00
+txt_es_broke: !byte $46,$8d,$05,$63,$12,$a2,$4b,$ee,$46,$ae,$20,$77,$0f,$16,$4a,$2e,$00
+txt_es_coll: !byte $f5,$4f,$c3,$62,$28,$ae,$20,$59,$04,$29,$00
+txt_es_x500: !byte $4d,$6e,$24,$35,$bd,$00
+txt_es_all: !byte $01,$6b,$ad,$42,$76,$53,$2b,$24,$31,$bd,$30,$00
+txt_es_score: !byte $13,$03,$4e,$05,$00
+txt_es_record: !byte $51,$03,$4e,$49,$00
+txt_es_home: !byte $2e,$2e,$2e,$65,$60,$96,$5f,$00
+txt_es_new: !byte $4c,$f9,$51,$03,$4e,$04,$21,$20,$8c,$0e,$af,$3a,$00
+txt_ro_empty: !byte $2d,$00
+txt_ro_grails: !byte $20,$ce,$e7,$13,$00
+txt_tip0: !byte $7b,$88,$0c,$63,$93,$20,$13,$0f,$44,$53,$61,$05,$aa,$6c,$06,$51,$05,$00
+txt_tip1: !byte $4c,$bf,$47,$40,$72,$a6,$41,$a1,$0b,$53,$46,$c1,$00
+txt_tip2: !byte $c5,$10,$50,$13,$0f,$44,$53,$ac,$e9,$4c,$ac,$99,$28,$9f,$52,$4a,$29,$00
+txt_tip3: !byte $e3,$9d,$43,$13,$0f,$44,$53,$ac,$e9,$4c,$52,$65,$28,$9e,$29,$00
+txt_tip4: !byte $4c,$ba,$0f,$49,$e2,$53,$f4,$6c,$28,$10,$03,$29,$00
+txt_tip5: !byte $0c,$54,$14,$ea,$74,$5e,$5a,$53,$6a,$49,$62,$fa,$28,$10,$03,$29,$00
+txt_tip_goal: !byte $ba,$86,$53,$00
+txt_tip_next: !byte $a9,$0a,$c8,$10,$41,$74,$46,$fc,$c4,$59,$14,$00
+txt_t_karl = txt_t_phone
+txt_karl_calls: !byte $07,$12,$f1,$10,$4c,$0b,$45,$0c,$20,$70,$5a,$13,$3a,$00
+txt_karl0: !byte $22,$0b,$09,$04,$21,$20,$17,$b9,$b5,$40,$74,$46,$96,$02,$02,$19,$2e,$ff,$46,$b2,$19,$b4,$90,$20,$17,$86,$0b,$41,$46,$fd,$05,$5b,$b0,$51,$ff,$0f,$10,$59,$41,$4c,$13,$9f,$14,$5b,$a9,$13,$0b,$e8,$41,$74,$46,$cb,$14,$ff,$c4,$59,$ee,$94,$63,$a7,$17,$5b,$b0,$6e,$54,$5b,$f4,$71,$45,$2e,$ff,$65,$46,$68,$aa,$60,$46,$58,$14,$8f,$0d,$20,$08,$b9,$10,$79,$22,$00
+txt_karl1: !byte $22,$42,$60,$44,$40,$62,$8c,$67,$b9,$06,$20,$72,$a6,$41,$a1,$0b,$2e,$ff,$8a,$0b,$40,$6c,$74,$46,$c1,$53,$4c,$03,$4f,$a2,$83,$52,$13,$ff,$54,$5b,$4c,$51,$70,$aa,$57,$06,$7d,$46,$b8,$04,$54,$09,$44,$2e,$ff,$4c,$b0,$18,$05,$49,$bf,$47,$40,$5e,$5a,$41,$b1,$0d,$4e,$05,$98,$00
+txt_karl2: !byte $22,$6d,$b3,$42,$01,$14,$db,$4c,$0e,$e6,$40,$e2,$21,$20,$57,$c6,$54,$ff,$62,$fa,$97,$99,$4c,$51,$13,$4a,$a0,$5b,$84,$ac,$e9,$01,$ff,$52,$65,$60,$46,$fc,$e3,$cc,$55,$42,$05,$ff,$96,$43,$70,$83,$07,$4e,$63,$10,$de,$46,$a8,$52,$98,$00
+txt_karl3: !byte $22,$e0,$65,$9b,$d0,$da,$10,$0c,$48,$41,$42,$77,$17,$05,$05,$0b,$2e,$ff,$46,$e2,$41,$97,$6b,$17,$01,$54,$5b,$46,$0b,$09,$04,$13,$ff,$17,$44,$27,$ee,$88,$13,$41,$8f,$50,$0d,$15,$56,$5b,$65,$e0,$13,$5d,$13,$ff,$eb,$74,$46,$6a,$07,$20,$94,$19,$79,$22,$00
+txt_karl4: !byte $22,$46,$c5,$10,$50,$77,$b5,$69,$21,$20,$ec,$43,$15,$aa,$74,$82,$18,$ff,$e2,$41,$ca,$8a,$e5,$53,$4c,$b5,$ec,$14,$4a,$2c,$ff,$4c,$04,$73,$da,$65,$4c,$8d,$54,$84,$04,$81,$b3,$4c,$03,$7c,$17,$04,$2e,$ff,$6c,$64,$61,$41,$8c,$0e,$af,$5b,$8f,$0f,$98,$00
+txt_t_goals: !byte $13,$64,$6b,$ba,$86,$13,$00
+txt_gl_head: !byte $4c,$ba,$86,$20,$51,$01,$56,$a6,$53,$51,$ec,$8a,$68,$62,$2b,$31,$00
+txt_gl_new: !byte $1b,$2a,$1d,$20,$00
+txt_gl_done = txt_have
+txt_gl_open = txt_havenot
+txt_gl_note: !byte $05,$01,$56,$20,$dd,$5b,$46,$b0,$12,$c6,$68,$0d,$40,$42,$77,$ae,$2c,$ff,$77,$a1,$99,$4c,$9f,$47,$43,$ad,$51,$ec,$8a,$68,$44,$2e,$00
+txt_goal0: !byte $f4,$a2,$a3,$20,$62,$9c,$18,$00
+txt_goal1: !byte $06,$47,$09,$67,$20,$4c,$c1,$20,$b2,$02,$00
+txt_goal2: !byte $12,$8b,$20,$4c,$52,$65,$60,$4c,$e3,$cc,$00
+txt_goal3: !byte $67,$0f,$b3,$60,$a2,$c5,$9f,$00
+txt_goal4: !byte $64,$0b,$40,$4c,$71,$86,$20,$97,$99,$4c,$f5,$4f,$03,$14,$4e,$00
+txt_vd_good: !byte $4c,$ba,$0f,$49,$94,$19,$00
+txt_vd_fair = tx_cond_2
+txt_vd_dear: !byte $8f,$50,$71,$45,$00
+txt_ask_legend: !byte $07,$51,$59,$53,$4c,$ba,$0f,$49,$94,$19,$4d,$51,$04,$53,$8f,$50,$71,$45,$00
+tx_monthname_0: !byte $0a,$48,$15,$45,$19,$00
+tx_monthname_1: !byte $06,$05,$02,$12,$15,$45,$19,$00
+tx_monthname_2: !byte $8e,$56,$00
+tx_monthname_3: !byte $01,$10,$73,$0c,$00
+tx_monthname_4 = tx_month_4
+tx_monthname_5: !byte $0a,$15,$72,$00
+tx_monthname_6: !byte $0a,$15,$0c,$19,$00
+tx_monthname_7: !byte $c2,$07,$15,$52,$00
+tx_monthname_8: !byte $5e,$10,$14,$76,$02,$4a,$00
+tx_monthname_9: !byte $0f,$03,$8f,$02,$4a,$00
+tx_monthname_10: !byte $6d,$16,$76,$02,$4a,$00
+tx_monthname_11: !byte $f8,$76,$02,$4a,$00
+tx_mon1_0 = tx_month_0
+tx_mon1_1 = tx_month_1
+tx_mon1_2 = tx_month_2
+tx_mon1_3 = tx_month_3
+tx_mon1_4 = tx_month_4
+tx_mon1_5 = tx_month_5
+tx_mon1_6 = tx_month_6
+tx_mon1_7 = tx_month_7
+tx_mon1_8 = tx_month_8
+tx_mon1_9 = tx_month_9
+tx_mon1_10 = tx_month_10
+tx_mon1_11 = tx_month_11
+tx_alexline_0: !byte $87,$18,$53,$22,$0e,$e6,$40,$74,$d0,$da,$7f,$60,$04,$47,$0e,$4a,$98,$00
+tx_alexline_1: !byte $87,$18,$53,$22,$46,$fd,$40,$13,$5f,$5a,$41,$ad,$13,$d4,$4a,$98,$00
+tx_lililine_0: !byte $9b,$a5,$0b,$41,$d2,$60,$4c,$82,$49,$56,$09,$aa,$09,$79,$00
+tx_lililine_1: !byte $9b,$fb,$74,$08,$b9,$aa,$60,$8c,$52,$f1,$2e,$00
+tx_lililine_2: !byte $9b,$70,$5a,$41,$46,$fd,$40,$22,$4b,$78,$67,$0f,$10,$22,$2e,$00
+tx_lililine_3: !byte $9b,$13,$de,$89,$49,$b5,$ec,$14,$4a,$41,$f0,$02,$4e,$f6,$00
+tx_lilimkt_0: !byte $7e,$53,$03,$15,$73,$4b,$79,$00
+tx_lilimkt_1: !byte $9b,$08,$b9,$10,$41,$60,$46,$52,$f1,$55,$2b,$dc,$25,$00
+tx_lilimkt_2: !byte $9b,$77,$8c,$10,$45,$14,$0e,$4a,$55,$2b,$dc,$25,$00
+tx_lilimkt_3: !byte $9b,$52,$de,$96,$5f,$55,$02,$4e,$a6,$2e,$00
+tx_lenhint_0: !byte $01,$02,$f2,$36,$30,$20,$f8,$09,$82,$44,$bb,$31,$30,$20,$0d,$c9,$00
+tx_lenhint_1: !byte $01,$02,$f2,$38,$30,$20,$f8,$09,$82,$44,$bb,$dc,$20,$0d,$c9,$00
+tx_lenhint_2: !byte $01,$02,$f2,$31,$bd,$20,$f8,$09,$82,$44,$bb,$33,$30,$20,$0d,$47,$00
+tx_jobnote_0: !byte $13,$01,$06,$05,$00
+tx_jobnote_1: !byte $73,$13,$0b,$00
+tx_jobnote_2 = tx_day_6
+tx_jobnote_3: !byte $2b,$32,$00
+tx_solder_0: !byte $13,$a8,$61,$55,$6c,$97,$6b,$b5,$40,$cd,$90,$20,$a1,$5e,$2e,$00
+tx_solder_1: !byte $6c,$08,$d4,$c7,$eb,$e4,$ed,$4a,$5b,$eb,$a1,$5e,$2e,$00
+tx_solder_2: !byte $03,$4f,$a2,$b2,$47,$14,$c7,$4c,$52,$05,$aa,$e4,$ed,$4a,$2e,$00
+tx_solder_3: !byte $10,$4a,$06,$05,$03,$ee,$57,$0b,$40,$06,$7c,$0d,$20,$46,$7b,$03,$14,$4e,$19,$2e,$00
+tx_epil_0: !byte $9b,$b4,$6b,$a5,$0b,$41,$01,$02,$f2,$46,$d4,$00
+tx_epil_1: !byte $9b,$08,$b9,$d1,$49,$60,$8c,$52,$f1,$55,$67,$05,$00
+tx_epil_2: !byte $9b,$12,$8b,$41,$46,$52,$65,$e4,$ed,$6f,$42,$48,$00
+tx_epil_3: !byte $9b,$13,$10,$59,$43,$46,$ae,$20,$97,$99,$06,$73,$59,$04,$79,$00
+tx_epil2_0: !byte $e2,$c7,$0d,$5d,$02,$40,$fc,$ae,$2e,$00
+tx_epil2_1: !byte $fb,$08,$6f,$0f,$17,$a9,$95,$20,$b1,$08,$6f,$6a,$12,$42,$93,$2e,$00
+tx_epil2_2: !byte $5c,$55,$67,$40,$70,$5a,$41,$54,$53,$b4,$6b,$a7,$b6,$f6,$00
+tx_epil2_3: !byte $46,$fd,$40,$17,$01,$41,$86,$17,$de,$03,$a7,$5e,$49,$74,$08,$4a,$2e,$00
+tx_epia_0: !byte $e0,$13,$de,$46,$fd,$40,$77,$8f,$50,$13,$64,$5a,$2e,$00
+tx_epia_1: !byte $e0,$d0,$41,$52,$0f,$10,$d1,$49,$a5,$0b,$c0,$d2,$59,$00
+tx_epia2_0: !byte $94,$43,$13,$de,$6c,$13,$88,$0c,$f6,$00
+tx_epia2_1: !byte $5c,$27,$6b,$02,$40,$96,$5f,$55,$42,$60,$77,$46,$a1,$52,$2e,$00
+story_text: !byte $6c,$77,$dc,$32,$37,$55,$46,$e2,$41,$ad,$31,$39,$38,$32,$00
+ !byte $f0,$a1,$99,$0d,$4e,$40,$42,$a2,$c4,$4a,$5b,$65,$5c,$00
+ !byte $bc,$43,$42,$76,$20,$01,$5a,$2e,$00
+ !byte $00
+ !byte $46,$96,$02,$02,$63,$66,$52,$41,$8d,$05,$19,$55,$13,$50,$7f,$64,$61,$00
+ !byte $6c,$10,$5d,$53,$7f,$6a,$49,$62,$9c,$18,$5b,$08,$a4,$07,$4f,$00
+ !byte $60,$e3,$9d,$7d,$60,$04,$01,$17,$0e,$5b,$51,$70,$aa,$d4,$00
+ !byte $58,$45,$04,$bb,$14,$81,$04,$40,$ca,$10,$08,$44,$40,$65,$67,$0f,$17,$00
+ !byte $8c,$06,$47,$04,$41,$60,$46,$e1,$c5,$9f,$79,$00
+ !byte $00
+ !byte $c4,$4a,$63,$ae,$20,$d0,$41,$54,$41,$ce,$e7,$c7,$4c,$07,$d4,$59,$00
+ !byte $95,$5b,$4c,$10,$7c,$8f,$14,$19,$10,$40,$6d,$58,$04,$63,$d0,$41,$5e,$59,$2e,$00
+ !byte $06,$47,$49,$42,$76,$20,$e4,$06,$4e,$40,$f9,$ae,$db,$05,$a0,$2e,$00
+ !byte $00
+ !byte $94,$43,$42,$4a,$40,$77,$87,$18,$5b,$65,$42,$4a,$40,$09,$13,$00
+ !byte $7e,$55,$4c,$13,$56,$0f,$89,$20,$10,$0c,$5d,$20,$04,$0f,$05,$41,$f7,$17,$01,$54,$00
+ !byte $b1,$a2,$c2,$c3,$62,$74,$03,$a7,$5e,$2e,$00
+ !byte $00
+ !byte $46,$70,$4f,$0e,$04,$45,$20,$0a,$c8,$10,$41,$06,$7c,$0d,$20,$c4,$59,$43,$8f,$00
+ !byte $c4,$59,$ee,$8a,$0b,$40,$8c,$68,$5f,$55,$56,$0f,$0f,$13,$40,$17,$05,$5a,$2e,$00
+    !byte $ff
+credits_text: !byte $b4,$6b,$a7,$b6,$69,$00
+ !byte $00
+ !byte $4c,$83,$4f,$14,$19,$10,$40,$cf,$41,$10,$7c,$04,$15,$c3,$44,$00
+ !byte $00
+ !byte $66,$71,$5b,$ce,$10,$08,$e6,$bb,$83,$18,$43,$65,$71,$82,$07,$0e,$00
+ !byte $64,$04,$40,$97,$99,$01,$09,$2e,$00
+ !byte $00
+ !byte $46,$83,$4f,$14,$19,$10,$40,$cf,$41,$13,$10,$80,$67,$20,$65,$42,$05,$00
+ !byte $b5,$0d,$62,$12,$4b,$14,$9a,$13,$53,$01,$03,$5f,$57,$02,$2e,$00
+ !byte $a5,$5e,$0d,$e5,$49,$97,$99,$01,$03,$5f,$55,$ce,$10,$08,$e6,$41,$04,$81,$17,$0e,$00
+ !byte $c9,$17,$45,$10,$59,$07,$47,$40,$10,$01,$47,$14,$2e,$00
+ !byte $00
+ !byte $10,$7c,$04,$15,$03,$43,$0e,$af,$41,$02,$b9,$44,$07,$20,$74,$42,$05,$09,$78,$0f,$17,$0e,$4a,$79,$00
+ !byte $46,$d1,$0f,$10,$ea,$65,$46,$72,$17,$41,$f0,$64,$04,$40,$15,$10,$2e,$00
+    !byte $ff

@@ -127,6 +127,43 @@ menu_add:
     inc menu_count
     rts
 
+; ---- +opt: row, col, handler, text follow the jsr ----
+menu_opt:
+    jsr inline_args
+    ldy #1
+    ldx menu_count
+    lda (inlptr),y
+    sta menu_row,x
+    sta prow
+    iny
+    lda (inlptr),y
+    sta menu_col,x
+    sta pcol
+    iny
+    lda (inlptr),y
+    sta menu_lo,x
+    iny
+    lda (inlptr),y
+    sta menu_hi,x
+    iny
+    lda (inlptr),y
+    sta txtlo
+    iny
+    lda (inlptr),y
+    sta txthi
+    inc menu_count
+    jsr inline_skip
+    jmp print_zt
+
+; ---- "back" does what the entry added last does ----
+menu_back:
+    ldx menu_count
+    lda menu_lo-1,x
+    sta backvec
+    lda menu_hi-1,x
+    sta backvec+1
+    rts
+
 ; ---- draw the cursor at the selected entry, clear the others ----
 menu_draw:
     ldx #0
@@ -419,12 +456,10 @@ ph2_loop:
     lda g_hist
     and tmp3
     beq ph2_miss
-    +ink LGREEN
-    +prc txt_ok
+    +sayc LGREEN, txt_ok
     jmp ph2_next
 ph2_miss:
-    +ink LRED
-    +prc txt_miss
+    +sayc LRED, txt_miss
 ph2_next:
     lsr tmp3
     bne ph2_loop
@@ -435,12 +470,10 @@ ph2_next:
 print_consent:
     jsr consent
     bcc pcs_no
-    +ink LGREEN
-    +prc txt_yes
+    +sayc LGREEN, txt_yes
     rts
 pcs_no:
-    +ink LRED
-    +prc txt_no
+    +sayc LRED, txt_no
     rts
 
 ; ---- the day of event X of the queue into g_day's place for print_date (keeps g_day) ----
@@ -679,8 +712,7 @@ list_draw:
     sta prow
     lda #2
     sta pcol
-    +ink DIM
-    +prc txt_nothing
+    +sayc DIM, txt_nothing
     rts
 ld_some:
     lda #0
@@ -834,7 +866,6 @@ il_box:
     beq il_done
     lda #26
     sta pcol
-    +ink CYAN
-    +prc txt_boxed
+    +sayc CYAN, txt_boxed
 il_done:
     rts

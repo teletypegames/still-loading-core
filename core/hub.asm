@@ -71,18 +71,13 @@ hub_status:
     +at 16, 28
     +ink LGREEN
     +prmoney g_cash
-    +at 17, 1
-    +ink LGREY
-    +prc txt_space
+    +say 17, 1, LGREY, txt_space
     +ink WHITE
     jsr print_space
-    +ink LGREY
-    +prc txt_rep
+    +sayc LGREY, txt_rep
     +ink YELLOW
     jsr print_rep
-    +at 17, 28
-    +ink LGREY
-    +prc txt_grails
+    +say 17, 28, LGREY, txt_grails
     +ink WHITE
     jsr print_grails
     +at 18, 1
@@ -94,9 +89,7 @@ hub_status:
     jsr hub_tip
     ldx #23
     jsr line_row
-    +at 24, 1
-    +ink DIM
-    +prc txt_hub_help
+    +say 24, 1, DIM, txt_hub_help
     rts
 
 ; ---- the hottest and the coldest category ----
@@ -119,8 +112,7 @@ pt_next:
     inx
     cpx #NUM_CATS
     bne pt_find
-    +ink LGREY
-    +prc txt_hot
+    +sayc LGREY, txt_hot
     +ink LRED
     ldx ui_i
     +prtab tx_cat_lo, tx_cat_hi
@@ -133,8 +125,7 @@ pt_next:
     jsr print_ch
     lda #21
     sta pcol
-    +ink LGREY
-    +prc txt_cold
+    +sayc LGREY, txt_cold
     +ink LBLUE
     ldx ui_j
     +prtab tx_cat_lo, tx_cat_hi
