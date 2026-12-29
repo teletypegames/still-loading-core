@@ -14,6 +14,7 @@ cm_row0: !byte 0         ; its first row; the arrows' rows are the one above it 
 cm_top:  !byte 0         ; the entry in the first row
 cm_at:   !byte 0         ; the entry being drawn
 cm_ink:  !byte 0
+cm_end:  !byte 0         ; the column the spaces stop before
 cm_text: !word 0
 cm_col:  !fill 16, 0     ; the column each entry's text starts in
 
@@ -199,10 +200,10 @@ center_bar:
 
 ; ---- spaces from pcol up to column A ----
 center_blank:
-    sta cm_ink
+    sta cm_end
 cbl_loop:
     lda pcol
-    cmp cm_ink
+    cmp cm_end
     bcs cbl_done
     lda #$20
     jsr print_ch
@@ -227,7 +228,7 @@ car_draw:
     adc #1
     jmp print_ch
 
-; ---- the text of entry cm_at at the cursor; the year's length has its word behind it ----
+; ---- the text of entry cm_at at the cursor, and what title.asm has to say behind it ----
 center_text:
     ldx cm_at
     lda menu_row,x
@@ -236,13 +237,4 @@ center_text:
     sta txthi
     jsr print_place
     ldx cm_at
-    lda menu_lo,x
-    cmp #<title_longer
-    bne ct_done
-    lda menu_hi,x
-    cmp #>title_longer
-    bne ct_done
-    ldx ui_len
-    +prtab tx_len_lo, tx_len_hi
-ct_done:
-    rts
+    jmp title_value

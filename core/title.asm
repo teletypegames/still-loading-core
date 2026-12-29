@@ -122,6 +122,19 @@ tl_set:
     jsr center_measure
     jmp center_rows
 
+; ---- the value behind the text of menu entry X: the length has one ----
+title_value:
+    lda menu_lo,x
+    cmp #<title_longer
+    bne tv_none
+    lda menu_hi,x
+    cmp #>title_longer
+    bne tv_none
+    ldx ui_len
+    +prtab tx_len_lo, tx_len_hi
+tv_none:
+    rts
+
 ; ============================================================
 ; the open year: back to it, on the disk, from the disk
 ; ============================================================
@@ -136,8 +149,7 @@ title_continue:
     sta ui_hot
     lda #0
     sta ui_msg
-    sta ui_hand
-    lda #0               ; the menu starts at its first entry the next time
+    sta ui_hand          ; and the menu starts at its first entry the next time
     sta ti_sel
     lda #1
     sta in_year
@@ -238,8 +250,7 @@ year_start:
     jsr cash_seen
     jsr music_stop
     lda #0
-    sta dg_count
-    lda #0               ; the menu starts at its first entry the next time
+    sta dg_count         ; and the menu starts at its first entry the next time
     sta ti_sel
     lda #1
     sta in_year
