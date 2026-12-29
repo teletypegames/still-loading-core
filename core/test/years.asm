@@ -3,6 +3,8 @@
 ; gen/selftest_<year>.asm, the state is checked after every NEXT
 ; -----------------------------------------------------------
 
+!ifdef AUTOPLAY {
+
 ; ---- the self-test's state hash (tools/sl/sim/bot.go Hash) ----
 state_hash:
     lda #$54
@@ -76,8 +78,6 @@ hb:
     eor hash
     sta hash
     rts
-
-!ifdef AUTOPLAY {
 
 ; ---- the self-test: the careful bot plays the years of gen/selftest_<year>.asm; every NEXT's hash is
 ; checked; ui_fail = 1 on the first difference (ui_slot = the year, ui_step = the step) ----
