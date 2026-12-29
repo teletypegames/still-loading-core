@@ -28,7 +28,7 @@ txt_presents: !scr "presents"
 ; ============================================================
 TI_LEFT  = 4             ; the menu's two columns
 TI_RIGHT = 22
-TI_WORD_ROW = 24         ; what the disk answered
+TI_WORD_ROW = 22         ; what the disk answered
 TITLE_PIC_ROW = 6
 
 title_init:
@@ -62,7 +62,7 @@ ti_right:
     sta adjvec
     lda #>title_side
     sta adjvec+1
-    +say 22, 13, DIM, txt_ti_copy ; in the middle
+    +say 24, 13, DIM, txt_ti_copy ; in the middle of the last row
     lda #0
     sta ui_flash
 !ifndef AUTOPLAY {
