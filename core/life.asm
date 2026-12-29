@@ -135,7 +135,7 @@ CAR_SIDE  = 15
 CAR_KEPT  = 40 - CAR_SIDE
 CAR_INKS  = CAR_KEPT * 8 ; the place of the colours in the page
 CAR_LUMS  = CAR_INKS + CAR_KEPT
-!if CAR_LUMS + CAR_KEPT > 256 or <LOADBUF != 0 or CAR_ROWS * 256 > LOADBUF_SIZE { !error "the floor behind the car has no place" }
+!if CAR_LUMS + CAR_KEPT > 256 or (<LOADBUF) != 0 or CAR_ROWS * 256 > LOADBUF_SIZE { !error "the floor behind the car has no place" }
 car_cells: !byte 11, 14, 15, 15, 15 ; how many cells each row of it has
 car_clear: !byte 15, 15, 16, 16, 16 ; the first column kept without the car
 car_floor: !byte 15, 17, 17, 17, 17 ; what the columns before it show
